@@ -3,10 +3,9 @@
 @inject UserManager<IdentityUser> UserManager
 
 <ul class="navbar-nav">
-@if (!SignInManager.IsSignedIn(User))
+@if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-            @* <a class="nav-link" asp-page="/Account/Profile" title="Manage">Hello @User.Identity?.Name!</a> *@
             <span class="navbar-text d-block text-light me-3">Hello @User.Identity?.Name!</span>
     </li>
     <li class="nav-item">
