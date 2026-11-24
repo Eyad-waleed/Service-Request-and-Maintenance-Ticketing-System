@@ -31,7 +31,7 @@ body {
 footer {
     color: var(--text-color);
     margin-left: 220px;
-    height: 30px;
+    height: 50px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -66,4 +66,8 @@ footer {
 .main-content {
     margin-left: 220px;
     min-height: calc(100vh - 117px);
+}
+
+.card {
+    background-color: antiquewhite;
 }

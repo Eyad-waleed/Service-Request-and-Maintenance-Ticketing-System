@@ -1,0 +1,64 @@
+﻿@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card bg-dark text-white border-secondary shadow-sm p-4">
+
+                <div class="mb-4">
+                    <h2 class="fw-bold">My Profile</h2>
+
+
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Current Information</h5>
+                            <p class="mb-2"><strong>Username:</strong> SampleUser</p>
+                            <p class="mb-2"><strong>Email:</strong> example@email.com</p>
+                            <p class="mb-0"><strong>Phone Number:</strong> 010-0000-0000</p>
+
+                            @* TODO (Backend): Uncomment when ApplicationUser fields are ready
+                            <p class="mb-2"><strong>Full Name:</strong> Sample Name</p>
+                            <p class="mb-0"><strong>Department / Building:</strong> Building B</p>
+                            *@
+                        </div><hr />
+
+
+                    
+                </div>
+
+                <form method="post">
+                    <p class="text-white-50">Update your personal details and contact information</p>
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" name="FullName" placeholder="Enter your full name" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="Email" placeholder="name@example.com" readonly />
+                        <div class="form-text text-white-50">Email addresses are managed by your account login.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phoneNumber" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phoneNumber" name="PhoneNumber" placeholder="e.g. 010-1234-5678" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="department" class="form-label">Department / Building</label>
+                        <input type="text" class="form-control" id="department" name="Department" placeholder="e.g. Engineering Building, Floor 2" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a asp-page="/Index" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets.CreateModel
+@{
+    ViewData["Title"] = "Create Ticket";
+}
+
+<div class="mx-auto mt-4 mb-5" style="max-width: 650px;">
+        <div class="card-body p-4">
+            <h2 class="card-title mb-4">Submit a Service Request</h2>
+
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label  class="form-label">Subject</label>
+                    <input type="text" id="ticketTitle" name="Title" class="form-control" placeholder="e.g., Broken AC in Room 204" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" id="ticketCategory" name="CategoryId" class="form-control" placeholder="e.g., Electrical, Plumbing, etc." required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Priority</label>
+                    <div>
+                        <input type="radio" name="Priority" value="Low" required /> Low
+                        <input type="radio" name="Priority" value="Medium" class="ms-3" /> Medium
+                        <input type="radio" name="Priority" value="High" class="ms-3" /> High
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" id="ticketLocation" name="Location" class="form-control" placeholder="e.g., Building B, Room 204" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea id="ticketDescription" name="Description" class="form-control" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Photo Attachment <span class="text-secondary">(Optional)</span></label>
+                    <input type="file" id="ticketPhoto" name="Attachment" class="form-control" accept="image/*" />
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+            </form>
+        </div>
+</div>
