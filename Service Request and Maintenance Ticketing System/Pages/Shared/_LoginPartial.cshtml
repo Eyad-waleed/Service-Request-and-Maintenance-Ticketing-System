@@ -4,24 +4,25 @@
 @inject UserManager<ApplicationUser> UserManager
 
 <ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-            <span class="navbar-text d-block text-light me-3">Hello @User.Identity?.Name!</span>
-    </li>
-    <li class="nav-item">
-        <form class="m-0" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
-                <button type="submit" class="nav-link border-0 bg-transparent">Logout</button>
-        </form>
-    </li>
-}
-else
-{
-    <li class="nav-item">
-        <a class="nav-link" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" asp-page="/Account/Login">Login</a>
-    </li>
-}
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        <li class="nav-item">
+            <a class="nav-link" asp-page="/Account/Profile">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="" asp-page="/Account/Logout" method="post">
+                <button type="submit" class="nav-link btn btn-link text-white">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-page="/Account/Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-page="/Account/Login">Login</a>
+        </li>
+    }
 </ul>
