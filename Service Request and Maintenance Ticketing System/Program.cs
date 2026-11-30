@@ -30,7 +30,20 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    await DbInitializer.SeedAsync(scope.ServiceProvider);
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    try
+    {
+        var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await context.Database.MigrateAsync();
+        await DbInitializer.SeedAsync(scope.ServiceProvider);
+    }
+    catch (Exception ex)
+    {
+        if (!app.Environment.IsDevelopment())
+            throw;
+
+        logger.LogWarning(ex, "Database migration/seeding skipped: local SQL Server is unavailable. UI-only pages will still run.");
+    }
 }
 
 if (app.Environment.IsDevelopment())
