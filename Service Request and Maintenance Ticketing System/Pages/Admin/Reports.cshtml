@@ -1,0 +1,66 @@
+@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.ReportsModel
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container py-4">
+    <h1>Operational Reports</h1>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Total Tickets</h5>
+                    <p class="display-6">@Model.TotalTickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Open or In Progress</h5>
+                    <p class="display-6">@Model.OpenTickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Unassigned</h5>
+                    <p class="display-6">@Model.UnassignedTickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Resolved</h5>
+                    <p class="display-6">@Model.ResolvedTickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Closed</h5>
+                    <p class="display-6">@Model.ClosedTickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <p class="display-6">@Model.TotalUsers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

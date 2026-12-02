@@ -1,0 +1,52 @@
+@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.TicketsModel
+
+@{
+    ViewData["Title"] = "Manage Tickets";
+}
+
+<div class="container py-4">
+    <h1>Manage Tickets</h1>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-8">
+            <input asp-for="Search" class="form-control" placeholder="Search by number, subject, or description" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a asp-page="/Admin/Tickets" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Number</th>
+                <th>Subject</th>
+                <th>Requester</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.Tickets)
+            {
+                <tr>
+                    <td>@ticket.TicketNumber</td>
+                    <td>@ticket.Subject</td>
+                    <td>@ticket.Requester?.FullName</td>
+                    <td>@ticket.Category?.Name</td>
+                    <td>@ticket.Status</td>
+                    <td>
+                        <a asp-page="/Tickets/Details"
+                           asp-route-id="@ticket.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
