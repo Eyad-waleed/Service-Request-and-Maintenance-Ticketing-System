@@ -6,7 +6,7 @@ using Service_Request_and_Maintenance_Ticketing_System.Model;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.Categories;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Administrator")]
 public class IndexModel : PageModel
 {
     private readonly ApplicationDbContext _context;

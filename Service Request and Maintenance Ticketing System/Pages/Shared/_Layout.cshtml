@@ -1,30 +1,34 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    string ActiveClass(string page) => string.Equals(currentPage, page, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Service_Request_and_Maintenance_Ticketing_System</title>
+    <title>@ViewData["Title"] - Service Request &amp; Maintenance Ticketing System</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Service_Request_and_Maintenance_Ticketing_System.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Service Request & Maintenance Ticketing System</a>|
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+        <nav class="navbar navbar-expand-sm navbar-dark border-bottom box-shadow">
+            <div class="container-fluid">
+                <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Toggle sidebar">
+                    Menu
+                </button>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Service Request &amp; Maintenance Ticketing System</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between" id="navbarSupportedContent">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link @ActiveClass("/Privacy")" asp-area="" asp-page="/Privacy">Privacy</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -33,37 +37,73 @@
         </nav>
     </header>
 
-    <div class="container">
-        <aside class="sidebar text-white p-3">
-            <nav>
-                <h4 class="mb-4">SR & M&trade;</h4><hr />
-                <ul class="nav flex-column">
+    <div class="app-wrapper d-flex flex-grow-1">
+        <aside id="sidebarMenu" class="sidebar offcanvas-md offcanvas-start text-white p-3" tabindex="-1" aria-labelledby="sidebarMenuLabel">
+            <div class="offcanvas-header d-md-none border-bottom border-secondary mb-3 px-0 pt-0">
+                <h5 class="offcanvas-title" id="sidebarMenuLabel">SR &amp; M&trade;</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+            </div>
+            <nav class="sidebar-nav" aria-label="Sidebar navigation">
+                <ul class="nav flex-column gap-1">
                     <li class="nav-item">
-                        <a href="#" class="nav-link">My Requests</a>
+                        <a class="nav-link @ActiveClass("/Index")" asp-area="" asp-page="/Index">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a asp-page="/Tickets/Create" class="nav-link">Create Ticket</a>
+                        <a class="nav-link @ActiveClass("/Tickets/MyRequests")" asp-area="" asp-page="/Tickets/MyRequests">My Requests</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-page="/Account/Profile">Edit Profile</a>
+                        <a class="nav-link @ActiveClass("/Tickets/Create")" asp-area="" asp-page="/Tickets/Create">Create Ticket</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @ActiveClass("/Account/Profile")" asp-area="" asp-page="/Account/Profile">Edit Profile</a>
                     </li>
                 </ul>
+
+                @if (User.IsInRole("SupportAgent") || User.IsInRole("Administrator"))
+                {
+                    <hr class="my-3" />
+                    <h6 class="text-uppercase text-white-50 small px-2 mb-2">Support Agent</h6>
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("/Agent/AssignedTickets")" asp-area="" asp-page="/Agent/AssignedTickets">Assigned Tickets</a>
+                        </li>
+                    </ul>
+                }
+
+                @if (User.IsInRole("Administrator"))
+                {
+                    <hr class="my-3" />
+                    <h6 class="text-uppercase text-white-50 small px-2 mb-2">Administration</h6>
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("/Admin/Tickets")" asp-area="" asp-page="/Admin/Tickets">Manage Tickets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("/Admin/Users")" asp-area="" asp-page="/Admin/Users">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("/Admin/Categories/Index")" asp-area="" asp-page="/Admin/Categories/Index">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("/Admin/Reports")" asp-area="" asp-page="/Admin/Reports">Reports</a>
+                        </li>
+                    </ul>
+                }
             </nav>
         </aside>
-    </div>
-    <div class="container">
-        <main role="main" class="main-content pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
+        <div class="content-wrapper d-flex flex-column flex-grow-1 min-w-0">
+            <main role="main" class="main-content flex-grow-1 p-3 p-md-4">
+                @RenderBody()
+            </main>
 
-
-    <footer class="border-top footer">
-        <div class="container">
-            &copy; 2026 - Service Request and Maintenance Ticketing System - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            <footer class="border-top footer mt-auto py-3 px-3 px-md-4">
+                <div class="container-fluid px-0">
+                    &copy; 2026 - Service Request &amp; Maintenance Ticketing System - <a asp-area="" asp-page="/Privacy">Privacy</a>
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
