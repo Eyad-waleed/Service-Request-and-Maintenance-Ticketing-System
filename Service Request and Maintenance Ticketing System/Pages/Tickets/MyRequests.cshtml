@@ -1,0 +1,106 @@
+﻿@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets.MyRequestsModel
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-1">My Requests</h2>
+            <p class="text-white-50 mb-0">Track the status and updates of your submitted service and maintenance tickets.</p>
+        </div>
+        <div>
+            <a asp-page="/Tickets/Create" class="btn btn-primary">Submit a Request</a>
+        </div>
+    </div>
+     
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="jumbotron bg-dark text-white border border-light rounded p-3 h-100">
+                <div class="text-white-50 small mb-1">Total Requests</div>
+                <div class="fs-3 fw-bold">4</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="jumbotron bg-dark text-white border border-light rounded p-3 h-100">
+                <div class="text-white-50 small mb-1">Open</div>
+                <div class="fs-3 fw-bold text-primary">1</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="jumbotron bg-dark text-white border border-light rounded p-3 h-100">
+                <div class="text-white-50 small mb-1">In Progress</div>
+                <div class="fs-3 fw-bold text-warning">2</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="jumbotron bg-dark text-white border border-light rounded p-3 h-100">
+                <div class="text-white-50 small mb-1">Resolved</div>
+                <div class="fs-3 fw-bold text-success">1</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive border border-light rounded">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Ticket #</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Created</th>
+                    <th scope="col" class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-semibold text-nowrap">TKT-2026-0004</td>
+                    <td>Broken AC in Room 204</td>
+                    <td>HVAC</td>
+                    <td><span class="badge bg-danger">Urgent</span></td>
+                    <td><span class="badge bg-primary">Open</span></td>
+                    <td class="text-white-50 text-nowrap">Dec 03, 2026</td>
+                    <td class="text-end">
+                        <a asp-page="/Tickets/Details" asp-route-id="4" class="btn btn-sm btn-outline-light">Details</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-nowrap">TKT-2026-0003</td>
+                    <td>Projector HDMI port not detecting laptop</td>
+                    <td>IT &amp; Network</td>
+                    <td><span class="badge bg-warning text-dark">High</span></td>
+                    <td><span class="badge bg-warning text-dark">In Progress</span></td>
+                    <td class="text-white-50 text-nowrap">Dec 01, 2026</td>
+                    <td class="text-end">
+                        <a asp-page="/Tickets/Details" asp-route-id="3" class="btn btn-sm btn-outline-light">Details</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-nowrap">TKT-2026-0002</td>
+                    <td>Leaking sink pipe in 2nd floor restroom</td>
+                    <td>Plumbing</td>
+                    <td><span class="badge bg-info text-dark">Medium</span></td>
+                    <td><span class="badge bg-secondary">Waiting for Requester</span></td>
+                    <td class="text-white-50 text-nowrap">Nov 28, 2026</td>
+                    <td class="text-end">
+                        <a asp-page="/Tickets/Details" asp-route-id="2" class="btn btn-sm btn-outline-light">Details</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-nowrap">TKT-2026-0001</td>
+                    <td>Flickering fluorescent light near entrance</td>
+                    <td>Electrical</td>
+                    <td><span class="badge bg-secondary">Low</span></td>
+                    <td><span class="badge bg-success">Resolved</span></td>
+                    <td class="text-white-50 text-nowrap">Nov 25, 2026</td>
+                    <td class="text-end">
+                        <a asp-page="/Tickets/Details" asp-route-id="1" class="btn btn-sm btn-outline-light">Details</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

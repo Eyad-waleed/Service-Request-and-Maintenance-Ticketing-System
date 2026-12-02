@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Service_Request_and_Maintenance_Ticketing_System</title>
+    <title>@ViewData["Title"]</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -39,7 +39,7 @@
                 <h4 class="mb-4">SR & M&trade;</h4><hr />
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a href="#" class="nav-link">My Requests</a>
+                        <a asp-page="/Tickets/MyRequests" class="nav-link">My Requests</a>
                     </li>
                     <li class="nav-item">
                         <a asp-page="/Tickets/Create" class="nav-link">Create Ticket</a>
