@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Edit Profile";
@@ -22,10 +22,9 @@
 
                     <div class="card-body px-0">
                         <h5 class="card-title mb-3">Current Information</h5>
-                        <p class="mb-2"><strong>Username:</strong> @Model.Username</p>
+                        <p class="mb-2"><strong>Full Name:</strong> @Model.CurrentFullName</p>
                         <p class="mb-2"><strong>Email:</strong> @Model.Email</p>
                         <p class="mb-2"><strong>Role:</strong> @Model.RoleName</p>
-                        <p class="mb-2"><strong>Full Name:</strong> @Model.CurrentFullName</p>
                         <p class="mb-2"><strong>Phone Number:</strong> @(Model.CurrentPhoneNumber ?? "Not set")</p>
                         <p class="mb-0"><strong>Department / Building:</strong> @(Model.CurrentDepartment ?? "Not set")</p>
                     </div>

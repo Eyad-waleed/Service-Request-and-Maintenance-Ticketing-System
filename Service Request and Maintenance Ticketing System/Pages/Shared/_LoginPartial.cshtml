@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using Service_Request_and_Maintenance_Ticketing_System.Model
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
@@ -8,8 +8,33 @@
     {
         var currentUser = await UserManager.GetUserAsync(User);
         <li class="nav-item">
-            <a class="nav-link" asp-page="/Account/Profile">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
+            <a class="nav-link">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
         </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-bell"></i>
+                <span class="badge rounded-pill bg-danger">2</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border border-light">
+                <li><h6 class="dropdown-header">Notifications</h6></li>
+                <li>
+                    <a class="dropdown-item" asp-page="/Tickets/Details" asp-route-id="3">
+                        <strong>TKT-2026-0003</strong> changed to <span class="text-warning">In Progress</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-page="/Tickets/Details" asp-route-id="4">
+                        <strong>TKT-2026-0004</strong> assigned to <strong>Support Agent</strong>
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-center text-info" asp-page="/Tickets/MyRequests">View All Requests</a>
+                </li>
+            </ul>
+        </li>
+
         <li class="nav-item">
             <form class="form-inline" asp-area="" asp-page="/Account/Logout" method="post">
                 <button type="submit" class="nav-link btn btn-link text-white">Logout</button>

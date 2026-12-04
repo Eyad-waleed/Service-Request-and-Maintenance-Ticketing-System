@@ -1,0 +1,22 @@
+@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="text-white border-secondary p-4 text-center">
+                <h2 class="fw-bold text-danger mb-3">Access Denied!</h2>
+                <p class="text-white mb-4">
+                    You do not have permission to view this page. If you believe this is a mistake, contact your system administrator.
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    <a asp-page="/Index" class="btn btn-primary">Back to Home</a>
+                    <a asp-page="/Tickets/MyRequests" class="btn btn-outline-light">My Requests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,11 +1,11 @@
-﻿@page
+@page
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets.CreateModel
 @{
     ViewData["Title"] = "Create Ticket";
 }
 
 <div class="mx-auto mt-4 mb-5" style="max-width: 650px;">
-        <div class="card-body p-4">
+        <div class="p-4">
             <h2 class="card-title mb-4">Submit a Service Request</h2>
 
             <form method="post" enctype="multipart/form-data">
@@ -25,6 +25,7 @@
                         <input type="radio" name="Priority" value="Low" required /> Low
                         <input type="radio" name="Priority" value="Medium" class="ms-3" /> Medium
                         <input type="radio" name="Priority" value="High" class="ms-3" /> High
+                        <input type="radio" name="Priority" value="Urgent" class="ms-3" /> Urgent
                     </div>
                 </div>
 
