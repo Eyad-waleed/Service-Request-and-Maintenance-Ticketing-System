@@ -1,0 +1,76 @@
+﻿@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card bg-dark text-white border-secondary shadow-sm p-4">
+
+                <div class="mb-4">
+                    <h2 class="fw-bold">My Profile</h2>
+
+                    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                    {
+                        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                            @Model.StatusMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <div class="card-body px-0">
+                        <h5 class="card-title mb-3">Current Information</h5>
+                        <p class="mb-2"><strong>Username:</strong> @Model.Username</p>
+                        <p class="mb-2"><strong>Email:</strong> @Model.Email</p>
+                        <p class="mb-2"><strong>Role:</strong> @Model.RoleName</p>
+                        <p class="mb-2"><strong>Full Name:</strong> @Model.CurrentFullName</p>
+                        <p class="mb-2"><strong>Phone Number:</strong> @(Model.CurrentPhoneNumber ?? "Not set")</p>
+                        <p class="mb-0"><strong>Department / Building:</strong> @(Model.CurrentDepartment ?? "Not set")</p>
+                    </div>
+                    <hr />
+                </div>
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <p class="text-white-50">Update your personal details and contact information</p>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.FullName" class="form-label"></label>
+                        <input asp-for="Input.FullName" class="form-control" placeholder="Enter your full name" />
+                        <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" value="@Model.Email" readonly />
+                        <div class="form-text text-white-50">Email addresses are managed by your account login.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                        <input asp-for="Input.PhoneNumber" class="form-control" placeholder="e.g. 010-1234-5678" />
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.Department" class="form-label"></label>
+                        <input asp-for="Input.Department" class="form-control" placeholder="e.g. Engineering Building, Floor 2" />
+                        <span asp-validation-for="Input.Department" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a asp-page="/Index" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,57 @@
+@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Agent.AssignedTicketsModel
+
+@{
+    ViewData["Title"] = "Assigned Tickets";
+}
+
+<div class="container py-4">
+    <h1>Assigned Tickets</h1>
+
+    @if (Model.Tickets.Count == 0)
+    {
+        <div class="alert alert-info">
+            No tickets are currently assigned.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Subject</th>
+                    <th>Requester</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td>@ticket.TicketNumber</td>
+                        <td>@ticket.Subject</td>
+                        <td>@ticket.Requester?.FullName</td>
+                        <td>@ticket.Priority</td>
+                        <td>@ticket.Status</td>
+                        <td>
+                            <a asp-page="/Tickets/Details"
+                               asp-route-id="@ticket.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+
+                            <a asp-page="/Agent/UpdateTicket"
+                               asp-route-id="@ticket.Id"
+                               class="btn btn-sm btn-primary">
+                                Update
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

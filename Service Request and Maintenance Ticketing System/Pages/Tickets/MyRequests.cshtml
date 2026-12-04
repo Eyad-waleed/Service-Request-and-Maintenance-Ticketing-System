@@ -1,0 +1,52 @@
+@page
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets.MyRequestsModel
+
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>My Requests</h1>
+        <a asp-page="/Tickets/Create" class="btn btn-primary">New Request</a>
+    </div>
+
+    @if (Model.Tickets.Count == 0)
+    {
+        <div class="alert alert-info">No requests have been submitted.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in Model.Tickets)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-page="/Tickets/Details" asp-route-id="@ticket.Id">
+                                    @ticket.TicketNumber
+                                </a>
+                            </td>
+                            <td>@ticket.Subject</td>
+                            <td>@ticket.Category?.Name</td>
+                            <td>@ticket.Priority</td>
+                            <td>@ticket.Status</td>
+                            <td>@ticket.CreatedAt.ToLocalTime().ToString("g")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
