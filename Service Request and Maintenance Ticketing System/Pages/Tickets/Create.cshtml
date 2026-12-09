@@ -5,47 +5,65 @@
 }
 
 <div class="mx-auto mt-4 mb-5" style="max-width: 650px;">
-        <div class="p-4">
-            <h2 class="card-title mb-4">Submit a Service Request</h2>
+    <div class="p-4">
+        <h2 class="card-title mb-4">Submit a Service Request</h2>
 
-            <form method="post" enctype="multipart/form-data">
-                <div class="mb-3">
-                    <label  class="form-label">Subject</label>
-                    <input type="text" id="ticketTitle" name="Title" class="form-control" placeholder="e.g., Broken AC in Room 204" required />
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="alert alert-success">@Model.StatusMessage</div>
+        }
+
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Ticket.Subject" class="form-label"></label>
+                <input asp-for="Ticket.Subject" class="form-control" placeholder="e.g., Broken AC in Room 204" />
+                <span asp-validation-for="Ticket.Subject" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Ticket.CategoryId" class="form-label"></label>
+                <input asp-for="Ticket.CategoryId" type="number" min="1" class="form-control" placeholder="Enter category ID" />
+                <span asp-validation-for="Ticket.CategoryId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Ticket.Priority" class="form-label"></label>
+                <div>
+                    <input asp-for="Ticket.Priority" type="radio" value="Low" /> Low
+                    <input asp-for="Ticket.Priority" type="radio" value="Medium" class="ms-3" /> Medium
+                    <input asp-for="Ticket.Priority" type="radio" value="High" class="ms-3" /> High
+                    <input asp-for="Ticket.Priority" type="radio" value="Urgent" class="ms-3" /> Urgent
                 </div>
+                <span asp-validation-for="Ticket.Priority" class="text-danger small"></span>
+            </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Category</label>
-                    <input type="text" id="ticketCategory" name="CategoryId" class="form-control" placeholder="e.g., Electrical, Plumbing, etc." required />
-                </div>
+            <div class="mb-3">
+                <label asp-for="Ticket.Location" class="form-label"></label>
+                <input asp-for="Ticket.Location" class="form-control" placeholder="e.g., Building B, Room 204" />
+                <span asp-validation-for="Ticket.Location" class="text-danger small"></span>
+            </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Priority</label>
-                    <div>
-                        <input type="radio" name="Priority" value="Low" required /> Low
-                        <input type="radio" name="Priority" value="Medium" class="ms-3" /> Medium
-                        <input type="radio" name="Priority" value="High" class="ms-3" /> High
-                        <input type="radio" name="Priority" value="Urgent" class="ms-3" /> Urgent
-                    </div>
-                </div>
+            <div class="mb-3">
+                <label asp-for="Ticket.Description" class="form-label"></label>
+                <textarea asp-for="Ticket.Description" class="form-control" rows="4" placeholder="Describe the issue in detail..."></textarea>
+                <span asp-validation-for="Ticket.Description" class="text-danger small"></span>
+            </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Location</label>
-                    <input type="text" id="ticketLocation" name="Location" class="form-control" placeholder="e.g., Building B, Room 204" required />
-                </div>
+            <div class="mb-4">
+                <label asp-for="Ticket.Attachment" class="form-label">
+                    Photo Attachment <span class="text-secondary">(Optional)</span>
+                </label>
+                <input asp-for="Ticket.Attachment" type="file" class="form-control" accept="image/*" />
+                <span asp-validation-for="Ticket.Attachment" class="text-danger small"></span>
+            </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea id="ticketDescription" name="Description" class="form-control" rows="4" placeholder="Describe the issue in detail..." required></textarea>
-                </div>
-
-                <div class="mb-4">
-                    <label class="form-label">Photo Attachment <span class="text-secondary">(Optional)</span></label>
-                    <input type="file" id="ticketPhoto" name="Attachment" class="form-control" accept="image/*" />
-
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">Submit Request</button>
-            </form>
-        </div>
+            <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+        </form>
+    </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
