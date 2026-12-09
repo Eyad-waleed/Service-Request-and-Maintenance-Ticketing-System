@@ -25,7 +25,7 @@ html {
 
 body {
     background-color: var(--body-bg);
-    color: var(--text-color)
+    color: var(--text-color);
 }
 
 footer {

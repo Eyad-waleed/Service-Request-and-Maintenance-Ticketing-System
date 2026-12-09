@@ -1,0 +1,43 @@
+@page "{id:int}"
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Agent.UpdateTicketModel
+
+@{
+    ViewData["Title"] = "Update Ticket";
+}
+
+<div class="container py-4">
+    <h1>Update @Model.Ticket.TicketNumber</h1>
+
+    <form method="post" class="col-lg-8">
+        <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input value="@Model.Ticket.Subject" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label">Status</label>
+            <select asp-for="Status" class="form-select">
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Waiting for Requester</option>
+                <option>Resolved</option>
+                <option>Closed</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ResolutionSummary" class="form-label"></label>
+            <textarea asp-for="ResolutionSummary" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InternalNote" class="form-label">Internal Note</label>
+            <textarea asp-for="InternalNote" class="form-control" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-page="/Tickets/Details" asp-route-id="@Model.Ticket.Id" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
