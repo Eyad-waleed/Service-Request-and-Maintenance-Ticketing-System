@@ -12,7 +12,7 @@
 </head>
 <body>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">Service Request &amp; Maintenance Ticketing System</a>|
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -34,8 +34,8 @@
         </nav>
     </header>
 
-    <div class="container">
-        <aside class="sidebar text-white p-3">
+    <div class="app-shell">
+        <aside class="sidebar text-white p-3" ">
             <nav>
                 <h4 class="mb-3 fw-bold">SR &amp; M&trade;</h4>
                 <hr />
@@ -45,38 +45,38 @@
                         @if (User.IsInRole("Requester"))
                         {
                             <li class="nav-item">
-                                <a asp-page="/Tickets/MyRequests" class="nav-link">My Requests</a>
+                                <a asp-page="/Tickets/MyRequests" class="nav-link"><i class="bi bi-list"></i> My Requests</a>
                             </li>
                             <li class="nav-item">
-                                <a asp-page="/Tickets/Create" class="nav-link">Create Ticket</a>
+                                <a asp-page="/Tickets/Create" class="nav-link"><i class="bi bi-plus-circle"></i> Create Ticket</a>
                             </li>
                         }
 
                         @if (User.IsInRole("SupportAgent"))
                         {
                             <li class="nav-item">
-                                <a asp-page="/Agent/AssignedTickets" class="nav-link">Assigned Tickets</a>
+                                <a asp-page="/Agent/AssignedTickets" class="nav-link"><i class="bi bi-ticket"></i> Assigned Tickets</a>
                             </li>
                         }
 
                         @if (User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">
-                                <a asp-page="/Admin/Tickets" class="nav-link">Manage Tickets</a>
+                                <a asp-page="/Admin/Tickets" class="nav-link"><i class="bi bi-gear"></i> Manage Tickets</a>
                             </li>
                             <li class="nav-item">
-                                <a asp-page="/Admin/Users" class="nav-link">Manage Users</a>
+                                <a asp-page="/Admin/Users" class="nav-link"><i class="bi bi-person"></i> Manage Users</a>
                             </li>
                             <li class="nav-item">
-                                <a asp-page="/Admin/Categories" class="nav-link">Manage Categories</a>
+                                <a asp-page="/Admin/Categories" class="nav-link"><i class="bi bi-list"></i> Manage Categories</a>
                             </li>
                             <li class="nav-item">
-                                <a asp-page="/Admin/Reports" class="nav-link">Reports</a>
+                                <a asp-page="/Admin/Reports" class="nav-link"><i class="bi bi-bar-chart"></i> Reports</a>
                             </li>
                         }
 
                         <li class="nav-item">
-                            <a asp-page="/Account/Profile" class="nav-link">Edit Profile</a>
+                            <a asp-page="/Account/Profile" class="nav-link"><i class="bi bi-info-circle"></i> Edit Profile</a>
                         </li>
                     </ul>
                 }
@@ -88,21 +88,16 @@
                 }
             </nav>
         </aside>
-    </div>
-    <div class="container">
-        <main role="main" class="main-content pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-
-
-    <footer class="border-top footer">
-        <div class="container">
-            &copy; 2026 - Service Request and Maintenance Ticketing System - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        
+        <div class="content-wrapper">
+            <main role="main" class="p-4 flex-grow-1">
+                @RenderBody()
+            </main>
+            <footer class="border-top footer px-4 py-3">
+                &copy; 2026 - Service Request and Maintenance Ticketing System
+            </footer>
         </div>
-    </footer>
-
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

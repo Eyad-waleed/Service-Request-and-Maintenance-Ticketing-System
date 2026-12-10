@@ -4,34 +4,8 @@
     --text-color: #f8fafc;
 }
 
-html {
-    font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-.btn:focus, .btn:active:focus, .btn-link, .nav-link:focus, .form-control:focus, .form-check-input:focus {
+.btn:focus, .btn:active:focus, .btn-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-    position: relative;
-    min-height: 100%;
-}
-
-body {
-    background-color: var(--body-bg);
-    color: var(--text-color);
-}
-
-footer {
-    color: var(--text-color);
-    margin-left: 220px;
-    height: 50px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -43,6 +17,23 @@ footer {
     text-align: start;
 }
 
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+        position: relative;
+        min-height: 100%;
+    }
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+}
+
+footer {
+    color: var(--text-color);
+}
+
 .navbar {
     position: sticky;
     top: 0;
@@ -51,23 +42,51 @@ footer {
 }
 
 .nav-link, .navbar-brand, .nav-item {
-    color: #f8fafc;
+    color: var(--text-color);
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: #90e0ef;
 }
 
 .sidebar {
-    position: fixed;
+    position: sticky;
+    flex: 0 0 230px;
     top: 57px;
-    left: 0px;
-    width: 210px;
-    height: 100vh;
-    background-color: var(--navbar-bg-color)
+    height: calc(100vh - 57px);
+    background-color: var(--navbar-bg-color);
+    overflow-y: auto;
 }
 
-.main-content {
-    margin-left: 220px;
-    min-height: calc(100vh - 117px);
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
 }
 
-.card {
-    background-color: antiquewhite;
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link i {
+    width: 15px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.app-shell {
+    display: flex;
+    min-height: calc(100vh - 57px);
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
 }
