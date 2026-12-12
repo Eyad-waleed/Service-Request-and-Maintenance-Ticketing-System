@@ -1,0 +1,42 @@
+@page
+@{
+	ViewData["Title"] = "Frontend Handoff";
+}
+
+<div class="container py-4">
+	<h1>Frontend Handoff: Person 5 Ticket Features</h1>
+	<p class="lead">These are the remaining frontend tasks for ticket filters and attachment downloads.</p>
+
+	<section class="mb-4">
+		<h2>Admin ticket filters</h2>
+		<p>On <code>/Admin/Tickets</code>, add a GET filter form with these field names:</p>
+		<ul>
+			<li><code>Search</code> — ticket number, subject, or description</li>
+			<li><code>Status</code> — Open, In Progress, Waiting for Requester, Resolved, or Closed</li>
+			<li><code>CategoryId</code> — category selector populated from <code>Model.Categories</code></li>
+			<li><code>Priority</code> — Low, Medium, High, or Urgent</li>
+			<li><code>AssignedAgentId</code> — agent selector populated from <code>Model.Agents</code></li>
+			<li><code>FromDate</code> and <code>ToDate</code> — submission date range</li>
+		</ul>
+		<p>Keep the ticket table and filter form on the same page. Include Filter and Clear actions.</p>
+	</section>
+
+	<section class="mb-4">
+		<h2>Requester ticket filters and list</h2>
+		<p>On <code>/Tickets/MyRequests</code>, replace the sample ticket rows with <code>Model.Tickets</code>. Add a GET form using:</p>
+		<ul>
+			<li><code>Status</code></li>
+			<li><code>CategoryId</code> — the page model currently does not provide category options; add a categories list to <code>MyRequestsModel</code> or use a category ID input.</li>
+			<li><code>Priority</code></li>
+			<li><code>FromDate</code> and <code>ToDate</code></li>
+		</ul>
+		<p>Show an empty-state message when there are no matching tickets. Details links should use each ticket's actual ID.</p>
+	</section>
+
+	<section>
+		<h2>Ticket attachment download link</h2>
+		<p>On ticket details, add one download link per attachment. The backend handler is:</p>
+		<pre><code>/Tickets/Details/{ticketId}?handler=Attachment&amp;attachmentId={attachmentId}</code></pre>
+		<p>Generate the link with Razor Pages tag helpers using handler <code>Attachment</code>, route <code>id</code> set to the ticket ID, and <code>attachmentId</code> set to the attachment ID. The handler checks that the current user can access that ticket and that the attachment belongs to it.</p>
+	</section>
+</div>

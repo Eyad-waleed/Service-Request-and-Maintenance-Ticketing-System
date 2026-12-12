@@ -261,6 +261,11 @@ namespace Service_Request_and_Maintenance_Ticketing_System.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("Priority")
                         .IsRequired()
                         .HasMaxLength(20)

@@ -19,6 +19,10 @@ public class Ticket
     [StringLength(2000, MinimumLength = 5)]
     public string Description { get; set; } = string.Empty;
 
+    [Required]
+    [StringLength(200)]
+    public string Location { get; set; } = string.Empty;
+
     // Foreign Key -> TicketCategory
     [Required]
     [Display(Name = "Category")]

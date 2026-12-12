@@ -95,9 +95,17 @@ public class UpdateTicketModel : PageModel
 
     private async Task<bool> LoadTicketAsync(int id)
     {
-        Ticket = await _context.Tickets
-            .FirstOrDefaultAsync(ticket => ticket.Id == id) ?? default!;
+        var query = _context.Tickets.AsQueryable();
+        if (!User.IsInRole("Administrator"))
+        {
+            var currentUserId = _userManager.GetUserId(User);
+            if (currentUserId is null)
+                return false;
 
+            query = query.Where(ticket => ticket.AssignedAgentId == currentUserId);
+        }
+
+        Ticket = await query.FirstOrDefaultAsync(ticket => ticket.Id == id) ?? default!;
         return Ticket is not null;
     }
 }
