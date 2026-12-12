@@ -359,13 +359,16 @@ footer,
     color: var(--text-color);
     border-radius: 8px;
 }
+    .admin-tickets-page .form-control::placeholder{
+        color:white
+    }
 
-.admin-tickets-page .form-control:focus,
-.admin-tickets-page .form-select:focus {
-    background-color: var(--surface-bg);
-    color: var(--text-color);
-    border-color: var(--accent-color);
-}
+    .admin-tickets-page .form-control:focus,
+    .admin-tickets-page .form-select:focus {
+        background-color: var(--surface-bg);
+        color: var(--text-color);
+        border-color: var(--accent-color);
+    }
 
 .admin-tickets-page .table {
     color: var(--text-color);
@@ -382,6 +385,12 @@ footer,
     text-transform: uppercase;
     white-space: nowrap;
 }
+.admin-tickets-page tbody td {
+    color: #fff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
 
 .admin-tickets-page .status-badge {
     padding: 0.35em 0.65em;
@@ -390,10 +399,10 @@ footer,
     font-size: 0.78rem;
 }
 
-.admin-tickets-page .status-open {
-    background-color: rgba(0, 180, 216, 0.2);
-    color: var(--highlight-color);
-}
+    .admin-tickets-page .status-open {
+        background-color: rgba(0, 180, 216, 0.2);
+        color: var(--highlight-color);
+    }
 
 .admin-tickets-page .status-inprogress,
 .admin-tickets-page .status-in\ progress {
@@ -459,6 +468,13 @@ footer,
     border-bottom-color: rgba(0, 229, 255, 0.28);
     font-weight: 600;
 }
+
+    .admin-categories-page .table tbody td {
+        color: #fff;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
 
 .admin-categories-page .form-control,
 .admin-categories-page .form-select {
