@@ -1,0 +1,36 @@
+@model Service_Request_and_Maintenance_Ticketing_System.ViewComponents.NotificationBellModel
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bell"></i>
+        @if (Model.UnreadCount > 0)
+        {
+            <span class="badge rounded-pill bg-danger">@Model.UnreadCount</span>
+        }
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border border-light" style="min-width: 320px;">
+        <li><h6 class="dropdown-header">Notifications</h6></li>
+
+        @if (!Model.Latest.Any())
+        {
+            <li><span class="dropdown-item-text text-white-50">No notifications yet.</span></li>
+        }
+
+        @foreach (var item in Model.Latest)
+        {
+            <li>
+                <a class="dropdown-item text-wrap @(item.IsRead ? "text-white-50" : "fw-bold")"
+                   asp-page="/Notifications/Index"
+                   asp-page-handler="Open"
+                   asp-route-id="@item.Id">
+                    @item.Message
+                </a>
+            </li>
+        }
+
+        <li><hr class="dropdown-divider"></li>
+        <li>
+            <a class="dropdown-item text-center text-info" asp-page="/Notifications/Index">View all notifications</a>
+        </li>
+    </ul>
+</li>

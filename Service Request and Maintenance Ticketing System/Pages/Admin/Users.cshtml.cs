@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Service_Request_and_Maintenance_Ticketing_System.Data;
 using Service_Request_and_Maintenance_Ticketing_System.Model;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Admin;
@@ -9,18 +12,133 @@ namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Admin;
 public class UsersModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly ApplicationDbContext _context;
 
-    public UsersModel(UserManager<ApplicationUser> userManager)
+    public UsersModel(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
     {
         _userManager = userManager;
+        _context = context;
     }
 
-    public IList<ApplicationUser> Users { get; private set; } = [];
-
-    public void OnGet()
+    // One row of the table: the user and his role
+    public class UserRow
     {
-        Users = _userManager.Users
+        public ApplicationUser User { get; set; } = default!;
+        public string Role { get; set; } = string.Empty;
+    }
+
+    public List<UserRow> Rows { get; private set; } = new();
+    public string[] AllRoles => DbInitializer.Roles;
+    public string? CurrentUserId { get; private set; }
+
+    [TempData]
+    public string? StatusMessage { get; set; }
+
+    [TempData]
+    public string? ErrorMessage { get; set; }
+
+    public async Task OnGetAsync()
+    {
+        CurrentUserId = _userManager.GetUserId(User);
+
+        var users = await _userManager.Users
             .OrderBy(user => user.FullName)
-            .ToList();
+            .ToListAsync();
+
+        foreach (var user in users)
+        {
+            var roles = await _userManager.GetRolesAsync(user);
+            Rows.Add(new UserRow
+            {
+                User = user,
+                Role = roles.FirstOrDefault() ?? "Requester"
+            });
+        }
+    }
+
+    // Activate / deactivate a user
+    public async Task<IActionResult> OnPostToggleActiveAsync(string id)
+    {
+        // An admin must not lock himself out
+        if (id == _userManager.GetUserId(User))
+        {
+            ErrorMessage = "You cannot deactivate your own account.";
+            return RedirectToPage();
+        }
+
+        var user = await _userManager.FindByIdAsync(id);
+        if (user is null)
+            return NotFound();
+
+        user.IsActive = !user.IsActive;
+        await _userManager.UpdateAsync(user);
+
+        if (user.IsActive)
+        {
+            StatusMessage = $"{user.FullName} is now active.";
+        }
+        else
+        {
+            // Changing the security stamp signs the user out right away
+            await _userManager.UpdateSecurityStampAsync(user);
+            StatusMessage = $"{user.FullName} was deactivated." + await OpenTicketsWarningAsync(user);
+        }
+
+        return RedirectToPage();
+    }
+
+    // Change the role of a user
+    public async Task<IActionResult> OnPostChangeRoleAsync(string id, string role)
+    {
+        if (!DbInitializer.Roles.Contains(role))
+        {
+            ErrorMessage = "Invalid role.";
+            return RedirectToPage();
+        }
+
+        // An admin must not remove his own admin role
+        if (id == _userManager.GetUserId(User))
+        {
+            ErrorMessage = "You cannot change your own role.";
+            return RedirectToPage();
+        }
+
+        var user = await _userManager.FindByIdAsync(id);
+        if (user is null)
+            return NotFound();
+
+        var currentRoles = await _userManager.GetRolesAsync(user);
+        if (currentRoles.Contains(role) && currentRoles.Count == 1)
+        {
+            ErrorMessage = $"{user.FullName} already has this role.";
+            return RedirectToPage();
+        }
+
+        var wasAgent = currentRoles.Contains("SupportAgent");
+
+        await _userManager.RemoveFromRolesAsync(user, currentRoles);
+        await _userManager.AddToRoleAsync(user, role);
+
+        // The user must sign in again so the new role is used
+        await _userManager.UpdateSecurityStampAsync(user);
+
+        StatusMessage = $"{user.FullName} is now {role}.";
+        if (wasAgent && role != "SupportAgent")
+            StatusMessage += await OpenTicketsWarningAsync(user);
+
+        return RedirectToPage();
+    }
+
+    // If an agent still has open tickets, remind the admin to reassign them
+    private async Task<string> OpenTicketsWarningAsync(ApplicationUser user)
+    {
+        var count = await _context.Tickets.CountAsync(ticket =>
+            ticket.AssignedAgentId == user.Id &&
+            ticket.Status != "Resolved" &&
+            ticket.Status != "Closed");
+
+        return count > 0
+            ? $" Warning: {count} open ticket(s) are still assigned to this user. Please reassign them from Manage Tickets."
+            : string.Empty;
     }
 }

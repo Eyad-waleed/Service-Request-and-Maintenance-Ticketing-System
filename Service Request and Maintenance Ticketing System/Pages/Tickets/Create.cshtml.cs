@@ -81,9 +81,11 @@ public class CreateModel : PageModel
             return Page();
 
         var now = DateTime.UtcNow;
+        var ticketNumber = $"TKT-{Guid.NewGuid():N}"[..30];
+
         var ticket = new Ticket
         {
-            TicketNumber = $"TMP-{Guid.NewGuid():N}",
+            TicketNumber = ticketNumber,
             Subject = Ticket.Subject.Trim(),
             Description = Ticket.Description.Trim(),
             Location = Ticket.Location.Trim(),
@@ -98,10 +100,10 @@ public class CreateModel : PageModel
         try
         {
             await using var transaction = await _context.Database.BeginTransactionAsync();
+
             _context.Tickets.Add(ticket);
             await _context.SaveChangesAsync();
 
-            ticket.TicketNumber = $"TKT-{now:yyyy}-{ticket.Id:D6}";
             _context.TicketStatusHistories.Add(new TicketStatusHistory
             {
                 TicketId = ticket.Id,

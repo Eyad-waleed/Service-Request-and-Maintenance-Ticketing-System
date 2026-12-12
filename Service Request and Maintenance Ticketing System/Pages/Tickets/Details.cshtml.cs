@@ -8,7 +8,7 @@ using Service_Request_and_Maintenance_Ticketing_System.Model;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets;
 
-[Authorize]
+[Authorize(Roles = "SupportAgent,Administrator")]
 public class DetailsModel : PageModel
 {
     private readonly ApplicationDbContext _context;

@@ -8,6 +8,11 @@
 <div class="container py-4">
     <h1>Manage Tickets</h1>
 
+    @if (TempData["StatusMessage"] is string message)
+    {
+        <div class="alert alert-success">@message</div>
+    }
+
     <form method="get" class="row g-2 mb-3">
         <div class="col-md-8">
             <input asp-for="Search" class="form-control" placeholder="Search by number, subject, or description" />
@@ -26,6 +31,7 @@
                 <th>Requester</th>
                 <th>Category</th>
                 <th>Status</th>
+                <th>Agent</th>
                 <th></th>
             </tr>
         </thead>
@@ -38,15 +44,21 @@
                     <td>@ticket.Requester?.FullName</td>
                     <td>@ticket.Category?.Name</td>
                     <td>@ticket.Status</td>
+                    <td>@(ticket.AssignedAgent?.FullName ?? "Unassigned")</td>
                     <td>
                         <a asp-page="/Tickets/Details"
                            asp-route-id="@ticket.Id"
                            class="btn btn-sm btn-outline-primary">
                             Details
                         </a>
+                        <a asp-page="/Admin/Assign"
+                           asp-route-id="@ticket.Id"
+                           class="btn btn-sm btn-outline-success">
+                            Assign
+                        </a>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
-</div>
+</div>
