@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Service_Request_and_Maintenance_Ticketing_System.Data;
 using Service_Request_and_Maintenance_Ticketing_System.Model;
+using Service_Request_and_Maintenance_Ticketing_System.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/AccessDenied"; // or "/Index" until you create it
 });
+
+// Check the user's security stamp on every request,
+// so a deactivated user (or a user whose role changed) is signed out immediately.
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.Zero);
+
+builder.Services.AddScoped<INotificationService, NotificationService>();
 
 builder.Services.AddRazorPages();
 
@@ -66,4 +74,4 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
-app.Run();
+app.Run();

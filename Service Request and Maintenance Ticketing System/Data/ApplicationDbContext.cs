@@ -11,6 +11,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<TicketComment> TicketComments { get; set; } = default!;
     public DbSet<TicketAttachment> TicketAttachments { get; set; } = default!;
     public DbSet<TicketStatusHistory> TicketStatusHistories { get; set; } = default!;
+    public DbSet<Notification> Notifications { get; set; } = default!;
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -74,6 +75,18 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany()
             .HasForeignKey(history => history.ChangedById)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Notification>()
+            .HasOne(notification => notification.User)
+            .WithMany()
+            .HasForeignKey(notification => notification.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Notification>()
+            .HasOne(notification => notification.Ticket)
+            .WithMany()
+            .HasForeignKey(notification => notification.TicketId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Ticket>()
             .HasIndex(ticket => ticket.TicketNumber)

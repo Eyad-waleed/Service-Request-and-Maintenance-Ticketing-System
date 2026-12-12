@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.AssignModel
+
+@{
+    ViewData["Title"] = "Assign Ticket";
+}
+
+<div class="container py-4">
+    <h1>Assign @Model.Ticket.TicketNumber</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">Subject</dt>
+        <dd class="col-sm-9">@Model.Ticket.Subject</dd>
+
+        <dt class="col-sm-3">Category</dt>
+        <dd class="col-sm-9">@Model.Ticket.Category?.Name</dd>
+
+        <dt class="col-sm-3">Requester</dt>
+        <dd class="col-sm-9">@Model.Ticket.Requester?.FullName</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">@Model.Ticket.Status</dd>
+
+        <dt class="col-sm-3">Current agent</dt>
+        <dd class="col-sm-9">@(Model.Ticket.AssignedAgent?.FullName ?? "Unassigned")</dd>
+    </dl>
+
+    @if (!Model.Agents.Any())
+    {
+        <div class="alert alert-warning">
+            There are no active support agents. Give the Support Agent role to a user in Manage Users first.
+        </div>
+    }
+    else
+    {
+        <form method="post" class="col-lg-6">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="AgentId" class="form-label">Support agent</label>
+                <select asp-for="AgentId" class="form-select">
+                    <option value="">-- Choose an agent --</option>
+                    @foreach (var agent in Model.Agents)
+                    {
+                        <option value="@agent.Id">@agent.FullName (@agent.Email)</option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save assignment</button>
+            <a asp-page="/Admin/Tickets" class="btn btn-secondary">Cancel</a>
+        </form>
+    }
+</div>

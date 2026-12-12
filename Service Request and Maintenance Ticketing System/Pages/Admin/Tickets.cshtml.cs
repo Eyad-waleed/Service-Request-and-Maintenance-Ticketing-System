@@ -27,6 +27,7 @@ public class TicketsModel : PageModel
         var query = _context.Tickets
             .Include(ticket => ticket.Category)
             .Include(ticket => ticket.Requester)
+            .Include(ticket => ticket.AssignedAgent)
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(Search))
@@ -41,4 +42,4 @@ public class TicketsModel : PageModel
             .OrderByDescending(ticket => ticket.CreatedAt)
             .ToListAsync();
     }
-}
+}

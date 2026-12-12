@@ -32,7 +32,7 @@ public class AssignedTicketsModel : PageModel
             .Include(ticket => ticket.Requester)
             .AsQueryable();
 
-        if (!User.IsInRole("Admin"))
+        if (!User.IsInRole("Administrator"))
         {
             query = query.Where(ticket => ticket.AssignedAgentId == userId);
         }
