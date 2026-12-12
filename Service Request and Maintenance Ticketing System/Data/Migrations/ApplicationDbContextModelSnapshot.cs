@@ -329,8 +329,8 @@ namespace Service_Request_and_Maintenance_Ticketing_System.Data.Migrations
 
                     b.Property<string>("TicketNumber")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

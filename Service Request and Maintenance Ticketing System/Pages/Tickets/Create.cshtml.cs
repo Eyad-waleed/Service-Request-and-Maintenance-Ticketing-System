@@ -81,7 +81,8 @@ public class CreateModel : PageModel
             return Page();
 
         var now = DateTime.UtcNow;
-        var ticketNumber = $"TKT-{Guid.NewGuid():N}"[..30];
+        var ticketNumber = $"TKT-{Guid.NewGuid()}"; // e.g., TKT-550e8400-e29b-41d4-a716-446655440000
+                                                    // Or without prefix: var ticketNumber = Guid.NewGuid().ToString();
 
         var ticket = new Ticket
         {
@@ -157,7 +158,7 @@ public class CreateModel : PageModel
             throw;
         }
 
-        return RedirectToPage("/Tickets/Details", new { id = ticket.Id });
+        return RedirectToPage("/Tickets/Details", new { id = ticket.TicketNumber });
     }
 
     private async Task ValidateAttachmentAsync(IFormFile attachment)

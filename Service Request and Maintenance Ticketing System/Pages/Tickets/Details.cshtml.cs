@@ -8,7 +8,7 @@ using Service_Request_and_Maintenance_Ticketing_System.Model;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets;
 
-[Authorize(Roles = "SupportAgent,Administrator")]
+[Authorize]
 public class DetailsModel : PageModel
 {
     private readonly ApplicationDbContext _context;
@@ -27,25 +27,45 @@ public class DetailsModel : PageModel
 
     public Ticket Ticket { get; private set; } = default!;
 
-    public async Task<IActionResult> OnGetAsync(int id)
+    public async Task<IActionResult> OnGetAsync(string id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+            return NotFound();
+
         var currentUserId = _userManager.GetUserId(User);
         if (currentUserId is null)
             return Challenge();
 
-        var ticket = await GetAccessibleTicketsQuery(currentUserId)
-            .Include(item => item.Category)
-            .Include(item => item.Requester)
-            .Include(item => item.Comments)
-                .ThenInclude(comment => comment.Author)
-            .Include(item => item.StatusHistory)
-                .ThenInclude(history => history.ChangedBy)
-            .FirstOrDefaultAsync(item => item.Id == id);
+        var ticket = await _context.Tickets
+            .FirstOrDefaultAsync(t => t.TicketNumber == id);
+
+        if (ticket is null && int.TryParse(id, out var ticketId))
+            ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.Id == ticketId);
 
         if (ticket is null)
             return NotFound();
 
-        Ticket = ticket;
+        var canViewTicket =
+            User.IsInRole("Administrator") ||
+            ticket.RequesterId == currentUserId ||
+            (User.IsInRole("SupportAgent") && ticket.AssignedAgentId == currentUserId);
+
+        if (!canViewTicket)
+            return Forbid();
+
+        var detailedTicket = await _context.Tickets
+            .Include(t => t.Category)
+            .Include(t => t.Requester)
+            .Include(t => t.AssignedAgent)
+            .Include(t => t.Comments).ThenInclude(c => c.Author)
+            .Include(t => t.Attachments)
+            .Include(t => t.StatusHistory).ThenInclude(h => h.ChangedBy)
+            .FirstOrDefaultAsync(t => t.Id == ticket.Id);
+
+        if (detailedTicket is null)
+            return NotFound();
+
+        Ticket = detailedTicket;
         return Page();
     }
 

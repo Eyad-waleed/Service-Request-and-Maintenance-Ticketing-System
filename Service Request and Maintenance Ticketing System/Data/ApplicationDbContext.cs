@@ -89,6 +89,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Ticket>()
+            .Property(ticket => ticket.TicketNumber)
+            .HasMaxLength(50);
+
+        builder.Entity<Ticket>()
             .HasIndex(ticket => ticket.TicketNumber)
             .IsUnique();
 
