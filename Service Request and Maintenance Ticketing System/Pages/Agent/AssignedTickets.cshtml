@@ -5,53 +5,155 @@
     ViewData["Title"] = "Assigned Tickets";
 }
 
-<div class="container py-4">
-    <h1>Assigned Tickets</h1>
+<div class="container py-4 assigned-tickets-page">
 
-    @if (Model.Tickets.Count == 0)
-    {
-        <div class="alert alert-info">
-            No tickets are currently assigned.
+    <!-- PAGE HEADER -->
+    <div class="assigned-header">
+        <div>
+            <h1>My Assigned Tickets</h1>
+            <p>View and manage tickets assigned to you.</p>
         </div>
-    }
-    else
-    {
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Ticket</th>
-                    <th>Subject</th>
-                    <th>Requester</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var ticket in Model.Tickets)
-                {
-                    <tr>
-                        <td>@ticket.TicketNumber</td>
-                        <td>@ticket.Subject</td>
-                        <td>@ticket.Requester?.FullName</td>
-                        <td>@ticket.Priority</td>
-                        <td>@ticket.Status</td>
-                        <td>
-                            <a asp-page="/Tickets/Details"
-                               asp-route-id="@ticket.Id"
-                               class="btn btn-sm btn-outline-primary">
-                                Details
-                            </a>
 
-                            <a asp-page="/Agent/UpdateTicket"
-                               asp-route-id="@ticket.Id"
-                               class="btn btn-sm btn-primary">
-                                Update
-                            </a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    }
+        <div class="assigned-count">
+            <span>Total Assigned</span>
+            <strong>@Model.Tickets.Count</strong>
+        </div>
+    </div>
+
+    <!-- TICKETS CARD -->
+    <div class="assigned-card">
+
+        <div class="assigned-card-header">
+            <h2>Assigned Tickets</h2>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="assigned-filters">
+
+            <div class="assigned-search">
+                <label for="assignedSearch">Search Tickets</label>
+                <input type="search"
+                       id="assignedSearch"
+                       placeholder="Search by ticket number or subject..."
+                       autocomplete="off" />
+            </div>
+
+            <div class="assigned-filter">
+                <label for="assignedStatusFilter">Status</label>
+                <select id="assignedStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="InProgress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <div class="assigned-filter">
+                <label for="assignedPriorityFilter">Priority</label>
+                <select id="assignedPriorityFilter">
+                    <option value="">All Priorities</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        @if (Model.Tickets.Count == 0)
+        {
+            <div class="assigned-empty">
+                <h3>No Assigned Tickets</h3>
+                <p>No tickets are currently assigned to you.</p>
+            </div>
+        }
+        else
+        {
+            <!-- TICKETS TABLE -->
+            <div class="assigned-table-wrapper">
+
+                <table class="assigned-table" id="assignedTicketsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Subject</th>
+                            <th>Requester</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var ticket in Model.Tickets)
+                        {
+                            <tr class="assigned-ticket-row"
+                                data-status="@ticket.Status"
+                                data-priority="@ticket.Priority">
+
+                                <td class="assigned-ticket-number">
+                                    @ticket.TicketNumber
+                                </td>
+
+                                <td>
+                                    @ticket.Subject
+                                </td>
+
+                                <td>
+                                    @(ticket.Requester?.FullName ?? "Not Available")
+                                </td>
+
+                                <td>
+                                    <span class="assigned-priority">
+                                        @ticket.Priority
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="assigned-status">
+                                        @ticket.Status
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="assigned-actions">
+
+                                        <a asp-page="/Tickets/Details"
+                                           asp-route-id="@ticket.Id"
+                                           class="assigned-btn assigned-btn-outline">
+                                            Details
+                                        </a>
+
+                                        <a asp-page="/Agent/UpdateTicket"
+                                           asp-route-id="@ticket.Id"
+                                           class="assigned-btn assigned-btn-primary">
+                                            Update
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="assignedNoResults"
+               class="assigned-no-results"
+               hidden>
+                No tickets match your search or filters.
+            </p>
+        }
+
+    </div>
+
 </div>

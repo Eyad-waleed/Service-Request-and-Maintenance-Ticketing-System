@@ -2,63 +2,106 @@
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.TicketsModel
 
 @{
-    ViewData["Title"] = "Manage Tickets";
+    ViewData["Title"] = "Tickets Management";
 }
 
-<div class="container py-4">
-    <h1>Manage Tickets</h1>
+<div class="admin-tickets-page container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h1 class="mb-0">Tickets Management</h1>
+        <span class="badge bg-info text-dark fs-6">
+            Total: @(Model.Tickets?.Count ?? 0)
+        </span>
+    </div>
 
-    @if (TempData["StatusMessage"] is string message)
-    {
-        <div class="alert alert-success">@message</div>
-    }
+    <!-- Filter Bar -->
+    <div class="admin-filter-card p-3 mb-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label asp-for="Search" class="form-label">Search</label>
+                <input asp-for="Search"
+                       class="form-control"
+                       placeholder="Search by ticket number, subject, or requester..." />
+            </div>
 
-    <form method="get" class="row g-2 mb-3">
-        <div class="col-md-8">
-            <input asp-for="Search" class="form-control" placeholder="Search by number, subject, or description" />
+            <div class="col-md-3">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-info fw-semibold flex-grow-1">Apply Filter</button>
+                <a asp-page="./Tickets" class="btn btn-outline-light">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tickets Table -->
+    <div class="admin-table-card p-3">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ticket #</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Requester</th>
+                        <th>Assigned To</th>
+                        <th>Created</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Tickets != null && Model.Tickets.Any())
+                    {
+                        foreach (var item in Model.Tickets)
+                        {
+                            var normalizedStatus = (item.Status ?? "Open").ToLowerInvariant().Replace(" ", "");
+                            var statusClass = normalizedStatus switch
+                            {
+                                "open" => "status-open",
+                                "inprogress" => "status-inprogress",
+                                "resolved" => "status-resolved",
+                                "closed" => "status-closed",
+                                _ => "status-open"
+                            };
+
+                            <tr>
+                                <td class="fw-semibold">
+                                    @(string.IsNullOrWhiteSpace(item.TicketNumber) ? $"#{item.Id}" : item.TicketNumber)
+                                </td>
+                                <td>@item.Subject</td>
+                                <td>@(item.Category?.Name ?? "General")</td>
+                                <td>
+                                    <span class="status-badge @statusClass">@item.Status</span>
+                                </td>
+                                <td>@(item.Requester?.UserName ?? item.Requester?.Email ?? "-")</td>
+                                <td>@(item.AssignedAgent?.UserName ?? item.AssignedAgent?.Email ?? "Unassigned")</td>
+                                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td class="text-end">
+                                    <a asp-page="/Tickets/Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">
+                                No tickets match the current filter.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
-        <div class="col-md-4">
-            <button type="submit" class="btn btn-primary">Search</button>
-            <a asp-page="/Admin/Tickets" class="btn btn-secondary">Clear</a>
-        </div>
-    </form>
-
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Number</th>
-                <th>Subject</th>
-                <th>Requester</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Agent</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var ticket in Model.Tickets)
-            {
-                <tr>
-                    <td>@ticket.TicketNumber</td>
-                    <td>@ticket.Subject</td>
-                    <td>@ticket.Requester?.FullName</td>
-                    <td>@ticket.Category?.Name</td>
-                    <td>@ticket.Status</td>
-                    <td>@(ticket.AssignedAgent?.FullName ?? "Unassigned")</td>
-                    <td>
-                        <a asp-page="/Tickets/Details"
-                           asp-route-id="@ticket.Id"
-                           class="btn btn-sm btn-outline-primary">
-                            Details
-                        </a>
-                        <a asp-page="/Admin/Assign"
-                           asp-route-id="@ticket.Id"
-                           class="btn btn-sm btn-outline-success">
-                            Assign
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+    </div>
+</div>

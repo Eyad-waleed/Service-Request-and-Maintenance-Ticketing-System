@@ -5,7 +5,7 @@
     ViewData["Title"] = "Users";
 }
 
-<div class="container py-4">
+<div class="admin-users-page container py-4">
     <h1>Users</h1>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
@@ -17,68 +17,72 @@
         <div class="alert alert-danger">@Model.ErrorMessage</div>
     }
 
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Full Name</th>
-                <th>Email</th>
-                <th>Department</th>
-                <th>Role</th>
-                <th>Active</th>
-                <th>Created</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var row in Model.Rows)
-            {
-                <tr>
-                    <td>@row.User.FullName</td>
-                    <td>@row.User.Email</td>
-                    <td>@row.User.Department</td>
-                    <td>
-                        @if (row.User.Id == Model.CurrentUserId)
-                        {
-                            <span>@row.Role <span class="text-muted">(you)</span></span>
-                        }
-                        else
-                        {
-                            <form method="post" asp-page-handler="ChangeRole" class="d-flex gap-2">
-                                <input type="hidden" name="id" value="@row.User.Id" />
-                                <select name="role" class="form-select form-select-sm">
-                                    @foreach (var role in Model.AllRoles)
-                                    {
-                                        <option value="@role" selected="@(role == row.Role)">@role</option>
-                                    }
-                                </select>
-                                <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
-                            </form>
-                        }
-                    </td>
-                    <td>
-                        @if (row.User.IsActive)
-                        {
-                            <span class="badge bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Inactive</span>
-                        }
-                    </td>
-                    <td>@row.User.CreatedAt.ToLocalTime().ToString("g")</td>
-                    <td>
-                        @if (row.User.Id != Model.CurrentUserId)
-                        {
-                            <form method="post" asp-page-handler="ToggleActive">
-                                <input type="hidden" name="id" value="@row.User.Id" />
-                                <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
-                                    @(row.User.IsActive ? "Deactivate" : "Activate")
-                                </button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="admin-table-card p-3 p-md-4">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Active</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            <td>@row.User.FullName</td>
+                            <td>@row.User.Email</td>
+                            <td>@row.User.Department</td>
+                            <td>
+                                @if (row.User.Id == Model.CurrentUserId)
+                                {
+                                    <span>@row.Role <span class="text-muted">(you)</span></span>
+                                }
+                                else
+                                {
+                                    <form method="post" asp-page-handler="ChangeRole" class="d-flex gap-2">
+                                        <input type="hidden" name="id" value="@row.User.Id" />
+                                        <select name="role" class="form-select form-select-sm">
+                                            @foreach (var role in Model.AllRoles)
+                                            {
+                                                <option value="@role" selected="@(role == row.Role)">@role</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                                    </form>
+                                }
+                            </td>
+                            <td>
+                                @if (row.User.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td>@row.User.CreatedAt.ToLocalTime().ToString("g")</td>
+                            <td>
+                                @if (row.User.Id != Model.CurrentUserId)
+                                {
+                                    <form method="post" asp-page-handler="ToggleActive">
+                                        <input type="hidden" name="id" value="@row.User.Id" />
+                                        <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                            @(row.User.IsActive ? "Deactivate" : "Activate")
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

@@ -2,58 +2,62 @@
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.Categories.IndexModel
 
 @{
-    ViewData["Title"] = "Categories";
+ViewData["Title"] = "Categories";
 }
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Categories</h1>
-        <a asp-page="Create" class="btn btn-primary">
-            New Category
-        </a>
-    </div>
+<div class="admin-categories-page container py-4">
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h1>Categories</h1>
+<a asp-page="Create" class="btn btn-primary">
+New Category
+</a>
+</div>
 
-    @if (!string.IsNullOrEmpty(Model.StatusMessage))
-    {
-        <div class="alert alert-success">@Model.StatusMessage</div>
-    }
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+<div class="alert alert-success">@Model.StatusMessage</div>
+}
 
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Active</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var category in Model.Categories)
-            {
-                <tr>
-                    <td>@category.Name</td>
-                    <td>@category.Description</td>
-                    <td>
-                        @if (category.IsActive)
-                        {
-                            <span class="badge bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Inactive</span>
-                        }
-                    </td>
-                    <td class="d-flex gap-2">
-                        <a asp-page="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <form method="post" asp-page-handler="ToggleActive">
-                            <input type="hidden" name="id" value="@category.Id" />
-                            <button type="submit" class="btn btn-sm @(category.IsActive ? "btn-outline-danger" : "btn-outline-success")">
-                                @(category.IsActive ? "Deactivate" : "Activate")
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+<div class="admin-table-card p-3 p-md-4">
+<div class="table-responsive">
+<table class="table table-striped align-middle mb-0">
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Active</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+@foreach (var category in Model.Categories)
+{
+<tr>
+<td>@category.Name</td>
+<td>@category.Description</td>
+<td>
+@if (category.IsActive)
+{
+<span class="badge bg-success">Active</span>
+}
+else
+{
+<span class="badge bg-secondary">Inactive</span>
+}
+</td>
+<td class="d-flex gap-2">
+<a asp-page="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+<form method="post" asp-page-handler="ToggleActive">
+<input type="hidden" name="id" value="@category.Id" />
+<button type="submit" class="btn btn-sm @(category.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+@(category.IsActive ? "Deactivate" : "Activate")
+</button>
+</form>
+</td>
+</tr>
+}
+</tbody>
+</table>
+</div>
+</div>
 </div>

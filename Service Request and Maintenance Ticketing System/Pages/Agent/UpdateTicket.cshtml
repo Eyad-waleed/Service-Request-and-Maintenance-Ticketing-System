@@ -5,39 +5,84 @@
     ViewData["Title"] = "Update Ticket";
 }
 
-<div class="container py-4">
-    <h1>Update @Model.Ticket.TicketNumber</h1>
+<div class="container py-4 update-ticket">
 
-    <form method="post" class="col-lg-8">
-        <div class="mb-3">
-            <label class="form-label">Subject</label>
-            <input value="@Model.Ticket.Subject" class="form-control" readonly />
+    <!-- PAGE HEADER -->
+    <div class="update-ticket-header">
+        <div>
+            <h1>Update Ticket #@Model.Ticket.TicketNumber</h1>
+            <p class="ticket-subtitle">
+                Current Status: <span class="ticket-status">@Model.Ticket.Status</span>
+            </p>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Status" class="form-label">Status</label>
-            <select asp-for="Status" class="form-select">
-                <option>Open</option>
-                <option>In Progress</option>
-                <option>Waiting for Requester</option>
-                <option>Resolved</option>
-                <option>Closed</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="ResolutionSummary" class="form-label"></label>
-            <textarea asp-for="ResolutionSummary" class="form-control" rows="4"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="InternalNote" class="form-label">Internal Note</label>
-            <textarea asp-for="InternalNote" class="form-control" rows="4"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a asp-page="/Tickets/Details" asp-route-id="@Model.Ticket.Id" class="btn btn-secondary">
-            Cancel
+        <a asp-page="/Tickets/Details"
+           asp-route-id="@Model.Ticket.Id"
+           class="btn btn-outline-secondary">
+            Back to Details
         </a>
-    </form>
+    </div>
+
+    <!-- UPDATE FORM -->
+    <div class="ticket-card">
+        <form method="post" id="updateTicketForm" class="col-lg-8" novalidate>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3 form-group">
+                <label class="form-label">Subject</label>
+                <input value="@Model.Ticket.Subject" class="form-control" readonly />
+            </div>
+
+            <div class="mb-3 form-group">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" id="statusSelect" class="form-select">
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Waiting for Requester">Waiting for Requester</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 form-group" id="resolutionGroup">
+                <label asp-for="ResolutionSummary" class="form-label">
+                    Resolution Summary <span id="resolutionRequiredBadge" class="text-warning d-none">* (Required)</span>
+                </label>
+                <textarea asp-for="ResolutionSummary"
+                          id="resolutionSummaryInput"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Write resolution summary..."></textarea>
+                <span asp-validation-for="ResolutionSummary" class="text-danger"></span>
+                <div id="resolutionError" class="text-danger small mt-1 d-none">
+                    Please enter a resolution summary when setting status to Resolved or Closed.
+                </div>
+            </div>
+
+            <div class="mb-3 form-group">
+                <label asp-for="InternalNote" class="form-label">Internal Note</label>
+                <textarea asp-for="InternalNote"
+                          id="internalNoteInput"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Add internal note..."></textarea>
+                <span asp-validation-for="InternalNote" class="text-danger"></span>
+            </div>
+
+            <div class="ticket-actions">
+                <button type="submit" class="btn btn-primary" id="saveUpdateBtn">
+                    Save Changes
+                </button>
+                <a asp-page="/Tickets/Details"
+                   asp-route-id="@Model.Ticket.Id"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
 </div>

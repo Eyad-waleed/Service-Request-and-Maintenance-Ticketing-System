@@ -2,37 +2,37 @@
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.Categories.CreateModel
 
 @{
-    ViewData["Title"] = "New Category";
+ViewData["Title"] = "New Category";
 }
 
-<div class="container py-4">
-    <h1>New Category</h1>
+<div class="admin-categories-page container py-4">
+<h1>New Category</h1>
 
-    <form method="post" class="col-lg-6">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form method="post" class="col-lg-6">
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-        <div class="mb-3">
-            <label asp-for="Input.Name" class="form-label"></label>
-            <input asp-for="Input.Name" class="form-control" />
-            <span asp-validation-for="Input.Name" class="text-danger"></span>
-        </div>
+<div class="mb-3">
+<label asp-for="Input.Name" class="form-label"></label>
+<input asp-for="Input.Name" class="form-control" />
+<span asp-validation-for="Input.Name" class="text-danger"></span>
+</div>
 
-        <div class="mb-3">
-            <label asp-for="Input.Description" class="form-label"></label>
-            <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
-            <span asp-validation-for="Input.Description" class="text-danger"></span>
-        </div>
+<div class="mb-3">
+<label asp-for="Input.Description" class="form-label"></label>
+<textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+<span asp-validation-for="Input.Description" class="text-danger"></span>
+</div>
 
-        <div class="form-check mb-3">
-            <input asp-for="Input.IsActive" class="form-check-input" />
-            <label asp-for="Input.IsActive" class="form-check-label"></label>
-        </div>
+<div class="form-check mb-3">
+<input asp-for="Input.IsActive" class="form-check-input" />
+<label asp-for="Input.IsActive" class="form-check-label"></label>
+</div>
 
-        <button type="submit" class="btn btn-primary">Create</button>
-        <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
-    </form>
+<button type="submit" class="btn btn-primary">Create</button>
+<a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+</form>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

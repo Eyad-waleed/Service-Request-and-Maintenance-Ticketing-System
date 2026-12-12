@@ -20,6 +20,9 @@ public class TicketsModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? Status { get; set; }
+
     public IList<Ticket> Tickets { get; private set; } = [];
 
     public async Task OnGetAsync()
@@ -30,16 +33,29 @@ public class TicketsModel : PageModel
             .Include(ticket => ticket.AssignedAgent)
             .AsQueryable();
 
+        if (!string.IsNullOrWhiteSpace(Status))
+        {
+            query = query.Where(ticket => ticket.Status == Status);
+        }
+
         if (!string.IsNullOrWhiteSpace(Search))
         {
+            var term = Search.Trim();
+            var isIdSearch = int.TryParse(term.TrimStart('#'), out var ticketId);
+
             query = query.Where(ticket =>
-                ticket.TicketNumber.Contains(Search) ||
-                ticket.Subject.Contains(Search) ||
-                ticket.Description.Contains(Search));
+                (isIdSearch && ticket.Id == ticketId) ||
+                ticket.TicketNumber.Contains(term) ||
+                ticket.Subject.Contains(term) ||
+                ticket.Description.Contains(term) ||
+                (ticket.Requester != null && (
+                    (ticket.Requester.UserName != null && ticket.Requester.UserName.Contains(term)) ||
+                    (ticket.Requester.Email != null && ticket.Requester.Email.Contains(term))
+                )));
         }
 
         Tickets = await query
             .OrderByDescending(ticket => ticket.CreatedAt)
             .ToListAsync();
     }
-}
+}

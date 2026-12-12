@@ -5,62 +5,127 @@
     ViewData["Title"] = "Reports";
 }
 
-<div class="container py-4">
-    <h1>Operational Reports</h1>
+<div class="admin-reports-page container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Operational Reports</h1>
+    </div>
 
-    <div class="row g-3 mt-2">
+    <div class="row g-3">
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Total Tickets</h5>
-                    <p class="display-6">@Model.TotalTickets</p>
-                </div>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Total Tickets</h6>
+                <p class="display-6 fw-bold mb-0">@Model.TotalTickets</p>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Open or In Progress</h5>
-                    <p class="display-6">@Model.OpenTickets</p>
-                </div>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Open or In Progress</h6>
+                <p class="display-6 fw-bold mb-0">@Model.OpenTickets</p>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Unassigned</h5>
-                    <p class="display-6">@Model.UnassignedTickets</p>
-                </div>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Unassigned</h6>
+                <p class="display-6 fw-bold mb-0">@Model.UnassignedTickets</p>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Resolved</h5>
-                    <p class="display-6">@Model.ResolvedTickets</p>
-                </div>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Resolved</h6>
+                <p class="display-6 fw-bold mb-0">@Model.ResolvedTickets</p>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Closed</h5>
-                    <p class="display-6">@Model.ClosedTickets</p>
-                </div>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Closed</h6>
+                <p class="display-6 fw-bold mb-0">@Model.ClosedTickets</p>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Total Users</h5>
-                    <p class="display-6">@Model.TotalUsers</p>
+            <div class="admin-report-card p-4 h-100">
+                <h6 class="text-uppercase mb-2">Total Users</h6>
+                <p class="display-6 fw-bold mb-0">@Model.TotalUsers</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+        <div class="col-12">
+            <div class="admin-report-card p-4">
+                <h6 class="text-uppercase mb-3">Tickets Breakdown</h6>
+                <div class="admin-chart-wrapper">
+                    <canvas id="ticketsStatusChart"></canvas>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            const ctx = document.getElementById('ticketsStatusChart');
+            if (!ctx) return;
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Open or In Progress', 'Unassigned', 'Resolved', 'Closed'],
+                    datasets: [{
+                        label: 'Tickets Count',
+                        data: [
+                            @Model.OpenTickets,
+                            @Model.UnassignedTickets,
+                            @Model.ResolvedTickets,
+                            @Model.ClosedTickets
+                        ],
+                        backgroundColor: [
+                            'rgba(34, 211, 238, 0.72)',
+                            'rgba(251, 191, 36, 0.72)',
+                            'rgba(52, 211, 153, 0.72)',
+                            'rgba(148, 163, 184, 0.72)'
+                        ],
+                        borderColor: [
+                            '#22d3ee',
+                            '#fbbf24',
+                            '#34d399',
+                            '#94a3b8'
+                        ],
+                        borderWidth: 1.5,
+                        borderRadius: 8,
+                        maxBarThickness: 64
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#e2e8f0' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#cbd5e1' },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#cbd5e1',
+                                precision: 0
+                            },
+                            grid: { color: 'rgba(148, 163, 184, 0.12)' }
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+}
