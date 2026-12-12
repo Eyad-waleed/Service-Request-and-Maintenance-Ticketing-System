@@ -1,0 +1,107 @@
+﻿@page
+@model AboutModel
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="display-6 fw-bold">Service Request &amp; Maintenance Ticketing System</h1>
+        <p class="lead text-muted">
+            A centralized web platform for submitting, assigning, tracking, and resolving service requests and maintenance tickets.
+        </p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="h4 card-title">System Overview</h2>
+            <p class="card-text mb-0">
+                The Service Request and Maintenance Ticketing System streamlines maintenance operations by connecting
+                end users, maintenance agents, and system administrators in a single workflow. From initial ticket
+                submission to final resolution, the platform tracks ticket locations, categories, file attachments,
+                comments, status history, and user notifications.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">User Roles &amp; Workflows</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 card-title">Requesters</h3>
+                    <ul class="mb-0">
+                        <li>Create and manage personal account profiles.</li>
+                        <li>Submit new service requests with categories, locations, and attachments.</li>
+                        <li>Monitor submitted requests from the <strong>My Requests</strong> page.</li>
+                        <li>Follow ticket progress, status history, and comments.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 card-title">Agents</h3>
+                    <ul class="mb-0">
+                        <li>View all tickets assigned to them in one queue.</li>
+                        <li>Inspect ticket details, locations, and user attachments.</li>
+                        <li>Update ticket statuses and communicate progress through comments.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 card-title">Administrators</h3>
+                    <ul class="mb-0">
+                        <li>View and manage all tickets across the platform.</li>
+                        <li>Assign incoming tickets to maintenance agents.</li>
+                        <li>Create and edit ticket categories.</li>
+                        <li>Manage system users and review operational reports.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="h4 card-title">Key Capabilities</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="mb-md-0">
+                        <li><strong>Category &amp; Location Tracking:</strong> Route maintenance tasks accurately with structured categories and location fields.</li>
+                        <li><strong>Comments &amp; Attachments:</strong> Keep all ticket discussions and supporting files in one place.</li>
+                        <li><strong>Status Audit Trail:</strong> Track every ticket status change automatically over time.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="mb-0">
+                        <li><strong>Real-Time Notification Center:</strong> Stay informed through the navigation bar notification bell and notifications page.</li>
+                        <li><strong>Role-Based Security:</strong> Protect user accounts and administrative tools with ASP.NET Core Identity.</li>
+                        <li><strong>Reporting Dashboard:</strong> Give administrators visibility into ticket activity and workload.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h4 card-title">Technology Stack</h2>
+            <p class="card-text mb-2">
+                This application is built on a modular ASP.NET Core architecture:
+            </p>
+            <ul class="mb-0">
+                <li><strong>Backend &amp; UI:</strong> ASP.NET Core Razor Pages and View Components</li>
+                <li><strong>Data Access:</strong> Entity Framework Core with Code-First Migrations and Database Initialization</li>
+                <li><strong>Authentication:</strong> ASP.NET Core Identity with custom user profiles</li>
+                <li><strong>Frontend:</strong> Bootstrap, jQuery, and client-side form validation</li>
+            </ul>
+        </div>
+    </div>
+</div>

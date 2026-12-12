@@ -1,0 +1,193 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Contributors";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom">
+        <div>
+            <h1 class="display-6 fw-bold mb-1">Project Contributors</h1>
+        </div>
+        <div class="text-md-end mt-3 mt-md-0 small text-muted">
+            <div>
+                <strong>Github Repository:</strong>
+                <a href="https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System" target="_blank" class="text-decoration-none">Service Request and Maintenance Ticketing System</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Move <li> items between cards below to adjust track assignments -->
+    <h2 class="h4 mb-3">Team Tracks</h2>
+    <div class="row g-4 mb-5">
+        <!-- Master -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-top border-4 border-dark">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="h5 card-title mb-0">Master</h3>
+                        <span class="badge bg-dark">Master</span>
+                    </div>
+                    <p class="card-text text-muted small mb-3">
+                        Architecture, repository management, integration, and project coordination.
+                    </p>
+                    <ul class="list-group list-group-flush mt-auto mb-auto">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Eyad Waleed Ali Hassan</div>
+                                <div class="small text-muted">eyadwaleed14061977@gmail.com</div>
+                            </div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701506</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-top border-4 border-primary">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="h5 card-title mb-0">Database</h3>
+                        <span class="badge bg-primary">Database</span>
+                    </div>
+                    <p class="card-text text-muted small mb-3">
+                        ER diagram design, SQL Server schema, Entity Framework Core models, and migrations.
+                    </p>
+                    <ul class="list-group list-group-flush mt-auto">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Aley Mohamed Sherif Bassel</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701525</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Eyad Waleed Ali Hassan</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701506</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-top border-4 border-success">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="h5 card-title mb-0">Backend</h3>
+                        <span class="badge bg-success">Backend</span>
+                    </div>
+                    <p class="card-text text-muted small mb-3">
+                        ASP.NET Core Razor Pages handlers, Identity &amp; roles, DTOs, and notification services.
+                    </p>
+                    <ul class="list-group list-group-flush mt-auto">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Eyad Waleed Ali Hassan</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701506</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Mostafa Ahmed Mostafa Rabie</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701536</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Mahmoud Walid Mohamed Aziz Elsayed Elgohary</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701533</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-top border-4 border-info">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="h5 card-title mb-0">Frontend</h3>
+                        <span class="badge bg-info text-dark">Frontend</span>
+                    </div>
+                    <p class="card-text text-muted small mb-3">
+                        Razor views, Bootstrap layouts, responsive dashboards, and client-side validation.
+                    </p>
+                    <ul class="list-group list-group-flush mt-auto mb-auto">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Ahmed Ayman Fikry Abdelkhalek</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701500</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div class="fw-semibold">Seif Refat Hassan</div>
+                            <span class="badge bg-light text-dark border font-monospace">20251701519</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Team Roster -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h5 mb-0">Full Team Roster</h2>
+            <span class="badge bg-secondary">6 Members</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Student ID</th>
+                        <th scope="col">Role(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-muted">1</td>
+                        <td>
+                            <div class="fw-semibold">Eyad Waleed Ali Hassan</div>
+                        </td>
+                        <td class="font-monospace">20251701506</td>
+                        <td>
+                            <span class="badge bg-dark me-1">Master</span>
+                            <span class="badge bg-success">Backend</span>
+                            <span class="badge bg-primary">Database</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">2</td>
+                        <td class="fw-semibold">Aley Mohamed Sherif Bassel</td>
+                        <td class="font-monospace">20251701525</td>
+                        <td>
+                            <span class="badge bg-success">Backend</span>
+                            <span class="badge bg-primary">Database</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">3</td>
+                        <td class="fw-semibold">Mostafa Ahmed Mostafa Rabie</td>
+                        <td class="font-monospace">20251701536</td>
+                        <td><span class="badge bg-success">Backend</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">4</td>
+                        <td class="fw-semibold">Mahmoud Walid Mohamed Aziz Elsayed Elgohary</td>
+                        <td class="font-monospace">20251701533</td>
+                        <td><span class="badge bg-success">Backend</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">5</td>
+                        <td class="fw-semibold">Ahmed Ayman Fikry Abdelkhalek</td>
+                        <td class="font-monospace">20251701500</td>
+                        <td><span class="badge bg-info text-dark">Frontend</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">6</td>
+                        <td class="fw-semibold">Seif Refat Hassan</td>
+                        <td class="font-monospace">20251701519</td>
+                        <td><span class="badge bg-info text-dark">Frontend</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

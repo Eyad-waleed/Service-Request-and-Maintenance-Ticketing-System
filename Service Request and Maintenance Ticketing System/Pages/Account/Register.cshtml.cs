@@ -31,6 +31,11 @@ public class RegisterModel : PageModel
         [StringLength(100)]
         public string? Department { get; set; }
 
+        [Required]
+        [DataType(DataType.PhoneNumber)]
+        [RegularExpression(@"^\+[1-9]\d{9,14}$", ErrorMessage = "Enter a valid phone number starting with '+' followed by digits only (e.g., +20 11 5162 132).")]
+        public string? PhoneNumber { get; set; }
+
         [Required, EmailAddress]
         public string Email { get; set; } = string.Empty;
 
@@ -53,6 +58,7 @@ public class RegisterModel : PageModel
         {
             UserName = Input.Email.Trim(),
             Email = Input.Email.Trim(),
+            PhoneNumber = string.IsNullOrWhiteSpace(Input.PhoneNumber) ? null : Input.PhoneNumber.Trim(),
             FullName = Input.FullName.Trim(),
             Department = string.IsNullOrWhiteSpace(Input.Department) ? null : Input.Department.Trim(),
             IsActive = true,

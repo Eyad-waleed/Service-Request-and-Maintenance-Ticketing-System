@@ -22,10 +22,10 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-page="/Contributors">Contributors</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link" asp-area="" asp-page="/About">About</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -37,7 +37,6 @@
     <div class="app-shell">
         <aside class="sidebar text-white p-3" ">
             <nav>
-                <h4 class="mb-3 fw-bold">SR &amp; M&trade;</h4>
                 <hr />
                 @if (User.Identity?.IsAuthenticated == true)
                 {

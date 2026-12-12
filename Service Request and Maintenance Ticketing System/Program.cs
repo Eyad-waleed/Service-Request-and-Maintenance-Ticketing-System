@@ -74,4 +74,10 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
-app.Run();
+app.MapFallback(context =>
+{
+    context.Response.Redirect("/Index");
+    return Task.CompletedTask;
+});
+
+app.Run();

@@ -29,6 +29,12 @@
                     </div>
 
                     <div class="mb-3">
+                        <label asp-for="Input.PhoneNumber" class="form-label">Phone Number</label>
+                        <input asp-for="Input.PhoneNumber" class="form-control" placeholder="e.g., +20 11 5162 132" />
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
                         <label asp-for="Input.Email" class="form-label">Email address</label>
                         <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
                         <span asp-validation-for="Input.Email" class="text-danger small"></span>

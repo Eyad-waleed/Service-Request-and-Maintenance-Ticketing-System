@@ -6,8 +6,9 @@ public class Ticket
 {
     public int Id { get; set; }
 
+    
     [Required]
-    [StringLength(30)]
+    [StringLength(50)]
     [Display(Name = "Ticket Number")]
     public string TicketNumber { get; set; } = string.Empty;
 
