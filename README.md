@@ -142,7 +142,7 @@ Service-Request-and-Maintenance-Ticketing-System/
 | **Agent** | `AssignedTickets`, `UpdateTicket` |
 | **Admin** | `Tickets`, `Assign`, `Users`, `Reports`, `Categories/Index`, `Categories/Create`, `Categories/Edit` |
 | **Notifications** | `Notifications/Index` + Navbar `NotificationBell` View Component |
-| **General** | `Index`, `About` / `Privacy`, `Contributors`, `Error` |
+| **General** | `Index`, `About` / `Contributors`, `Error` |
 
 ---
 
@@ -198,18 +198,19 @@ Or open `Service Request and Maintenance Ticketing System.sln` in Visual Studio 
   - Eyad Waleed Ali Hassan (`20251701506`)
   - Aley Mohamed Sherif Bassel (`20251701525`)
   - Mostafa Ahmed Mostafa Rabie (`20251701536`)
-  - Mahmoud Walid Mohamed Aziz Elsayed Elgohary (`20251701533`)
+  - Mahmoud Walid Mohamed Elgohary (`20251701533`)
 - **Frontend** — Razor views, Bootstrap layouts, responsive dashboards, and client-side validation
   - Ahmed Ayman Fikry Abdelkhalek (`20251701500`)
-  - Seif Refat Hassan (`20251701519`)
+  - Seif Refat Hassan Al-Dewany (`20251701519`)
+  - Eyad Waleed Ali Hassan (`20251701506`)
 
 ### Full Team Roster
 
 | # | Full Name | Student ID | Role(s) |
 | :---: | :--- | :---: | :--- |
-| 1 | **Eyad Waleed Ali Hassan** | `20251701506` | Master, Backend, Database |
+| 1 | **Eyad Waleed Ali Hassan** | `20251701506` | Master, Backend, Database, Frontend |
 | 2 | **Aley Mohamed Sherif Bassel** | `20251701525` | Backend, Database |
 | 3 | **Mostafa Ahmed Mostafa Rabie** | `20251701536` | Backend |
-| 4 | **Mahmoud Walid Mohamed Aziz Elsayed Elgohary** | `20251701533` | Backend |
+| 4 | **Mahmoud Walid Mohamed Elgohary** | `20251701533` | Backend |
 | 5 | **Ahmed Ayman Fikry Abdelkhalek** | `20251701500` | Frontend |
-| 6 | **Seif Refat Hassan** | `20251701519` | Frontend |
+| 6 | **Seif Refat Hassan Al-Dewany** | `20251701519` | Frontend |
