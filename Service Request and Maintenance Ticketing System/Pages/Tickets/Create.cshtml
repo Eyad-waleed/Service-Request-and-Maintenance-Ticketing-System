@@ -5,9 +5,9 @@
 }
 
 <div class="mx-auto mt-4 mb-5" style="max-width: 650px;">
-    <div class="p-4">
-        <h2 class="card-title mb-4">Submit a Service Request</h2>
-
+    <div class="card bg-dark text-white border-secondary shadow-lg p-4">
+        <h2 class="card-title">Submit a Service Request</h2>
+        <hr />
         @if (!string.IsNullOrEmpty(Model.StatusMessage))
         {
             <div class="alert alert-success">@Model.StatusMessage</div>
