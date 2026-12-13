@@ -95,7 +95,10 @@ public class UpdateTicketModel : PageModel
 
     private async Task<bool> LoadTicketAsync(int id)
     {
-        var query = _context.Tickets.AsQueryable();
+        var query = _context.Tickets
+            .Include(ticket => ticket.Category)
+            .Include(ticket => ticket.Requester)
+            .AsQueryable();
         if (!User.IsInRole("Administrator"))
         {
             var currentUserId = _userManager.GetUserId(User);

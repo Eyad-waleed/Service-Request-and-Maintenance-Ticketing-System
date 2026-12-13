@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.LoginModel
 @{
     ViewData["Title"] = "Log in";
@@ -24,7 +24,17 @@
 
                     <div class="mb-3">
                         <label asp-for="Input.Password" class="form-label">Password</label>
-                        <input asp-for="Input.Password" class="form-control" placeholder="Enter your password" />
+                        <div class="password-input-wrapper">
+                            <input asp-for="Input.Password" class="form-control password-input" placeholder="Enter your password" />
+                            <button type="button"
+                                    class="password-toggle-btn"
+                                    data-password-toggle
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                    title="Show password">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
                         <span asp-validation-for="Input.Password" class="text-danger small"></span>
                     </div>
 

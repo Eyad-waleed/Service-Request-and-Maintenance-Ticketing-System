@@ -31,6 +31,7 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
     options.ValidationInterval = TimeSpan.Zero);
 
 builder.Services.AddScoped<INotificationService, NotificationService>();
+builder.Services.AddScoped<ITicketAssignmentService, TicketAssignmentService>();
 
 builder.Services.AddRazorPages();
 

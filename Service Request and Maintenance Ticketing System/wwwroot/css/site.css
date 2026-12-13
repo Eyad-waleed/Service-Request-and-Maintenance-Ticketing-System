@@ -243,6 +243,19 @@ footer,
     cursor: not-allowed;
 }
 
+.ticket-details .ticket-assign-select {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.ticket-details .ticket-assign-select:focus {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+    border-color: var(--accent-color);
+}
+
 /* ================================
    AGENT - ASSIGNED & UPDATE TICKET
 ================================ */
@@ -259,16 +272,65 @@ footer,
 }
 
 .update-ticket {
-    max-width: 960px;
+    max-width: 920px;
 }
 
 .update-ticket-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
     flex-wrap: wrap;
     margin-bottom: 24px;
+}
+
+.update-ticket-header h1 {
+    margin-bottom: 4px;
+}
+
+.update-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+}
+
+.update-summary-grid strong {
+    display: block;
+    color: var(--highlight-color);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.update-summary-grid p {
+    margin: 0;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.update-ticket .form-control::placeholder {
+    color: var(--muted-text);
+    opacity: 0.85;
+}
+
+.update-ticket .form-select {
+    color-scheme: dark;
+}
+
+.update-save-btn {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--body-bg);
+    font-weight: 600;
+    padding: 8px 20px;
+}
+
+.update-save-btn:hover,
+.update-save-btn:focus {
+    background-color: var(--highlight-color);
+    border-color: var(--highlight-color);
+    color: var(--body-bg);
 }
 
 .assigned-tickets-page .table thead th {
@@ -311,6 +373,250 @@ footer,
     background-color: var(--card-bg);
     color: var(--highlight-color);
     border: 1px solid var(--accent-dark);
+}
+
+.assigned-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.assigned-header p {
+    color: var(--muted-text);
+    margin: 4px 0 0;
+}
+
+.assigned-count {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 20px;
+    text-align: right;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.assigned-count span {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-text);
+}
+
+.assigned-count strong {
+    font-size: 1.5rem;
+    color: var(--highlight-color);
+}
+
+.assigned-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.assigned-card-header {
+    margin-bottom: 18px;
+}
+
+.assigned-card-header h2 {
+    color: var(--highlight-color);
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.assigned-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.assigned-search,
+.assigned-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.assigned-filters label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--highlight-color);
+}
+
+.assigned-filters input,
+.assigned-filters select {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    width: 100%;
+}
+
+.assigned-filters input::placeholder {
+    color: var(--muted-text);
+}
+
+.assigned-filters input:focus,
+.assigned-filters select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.15rem rgba(0, 180, 216, 0.25);
+}
+
+.assigned-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.assigned-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.assigned-table thead th {
+    background-color: var(--accent-dark);
+    color: #fff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.assigned-table tbody td {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+.assigned-table tbody tr:hover td {
+    background-color: rgba(0, 180, 216, 0.12);
+}
+
+.assigned-ticket-number {
+    font-weight: 600;
+    color: var(--highlight-color);
+    white-space: nowrap;
+}
+
+.assigned-priority,
+.assigned-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.assigned-priority.priority-low {
+    background-color: rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+}
+
+.assigned-priority.priority-medium {
+    background-color: rgba(0, 180, 216, 0.2);
+    color: var(--highlight-color);
+}
+
+.assigned-priority.priority-high {
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+}
+
+.assigned-priority.priority-urgent {
+    background-color: rgba(239, 68, 68, 0.24);
+    color: #fca5a5;
+}
+
+.assigned-status.status-open {
+    background-color: rgba(0, 180, 216, 0.2);
+    color: var(--highlight-color);
+}
+
+.assigned-status.status-inprogress {
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+}
+
+.assigned-status.status-waitingforrequester {
+    background-color: rgba(168, 85, 247, 0.22);
+    color: #d8b4fe;
+}
+
+.assigned-status.status-resolved {
+    background-color: rgba(34, 197, 94, 0.22);
+    color: #4ade80;
+}
+
+.assigned-status.status-closed {
+    background-color: rgba(100, 116, 139, 0.3);
+    color: #e2e8f0;
+}
+
+.assigned-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.assigned-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.assigned-btn-outline {
+    border: 1px solid var(--highlight-color);
+    color: var(--highlight-color);
+    background-color: transparent;
+}
+
+.assigned-btn-outline:hover {
+    background-color: var(--highlight-color);
+    color: var(--body-bg);
+}
+
+.assigned-btn-primary {
+    background-color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    color: var(--body-bg);
+}
+
+.assigned-btn-primary:hover {
+    background-color: var(--highlight-color);
+    border-color: var(--highlight-color);
+    color: var(--body-bg);
+}
+
+.assigned-empty,
+.assigned-no-results {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted-text);
+    margin: 0;
+}
+
+.assigned-empty h3 {
+    color: var(--highlight-color);
+    margin-bottom: 8px;
 }
 
 .update-ticket .form-control,
@@ -423,7 +729,17 @@ footer,
         padding: 15px;
     }
 
-    .ticket-info-grid {
+    .assigned-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .assigned-count {
+        width: 100%;
+        text-align: left;
+    }
+
+    .ticket-info-grid,
+    .update-summary-grid {
         grid-template-columns: 1fr;
     }
 
@@ -431,6 +747,7 @@ footer,
         flex-direction: column;
     }
 
+    .ticket-actions form,
     .ticket-actions button {
         width: 100%;
     }
@@ -556,4 +873,35 @@ footer,
     position: relative;
     height: 320px;
     width: 100%;
+}
+
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .password-input {
+    padding-right: 2.75rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    padding: 0.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.password-toggle-btn:hover,
+.password-toggle-btn:focus-visible {
+    color: #212529;
+    outline: none;
 }

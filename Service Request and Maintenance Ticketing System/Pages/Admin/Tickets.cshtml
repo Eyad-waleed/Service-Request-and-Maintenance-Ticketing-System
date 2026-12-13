@@ -13,6 +13,14 @@
         </span>
     </div>
 
+    @if (TempData["StatusMessage"] is string statusMessage)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @statusMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     <!-- Filter Bar -->
     <div class="admin-filter-card p-3 mb-4">
         <form method="get" class="row g-3 align-items-end">
@@ -81,13 +89,21 @@
                                 <td>
                                     <span class="status-badge @statusClass">@item.Status</span>
                                 </td>
-                                <td>@(item.Requester?.UserName ?? item.Requester?.Email ?? "-")</td>
-                                <td>@(item.AssignedAgent?.UserName ?? item.AssignedAgent?.Email ?? "Unassigned")</td>
+                                <td>@(item.Requester?.FullName ?? item.Requester?.UserName ?? item.Requester?.Email ?? "-")</td>
+                                <td>@(item.AssignedAgent?.FullName ?? item.AssignedAgent?.UserName ?? item.AssignedAgent?.Email ?? "Unassigned")</td>
                                 <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
                                 <td class="text-end">
-                                    <a asp-page="/Tickets/Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
-                                        View
-                                    </a>
+                                    <div class="d-inline-flex gap-2">
+                                        <a asp-page="/Tickets/Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                            View
+                                        </a>
+                                        @if (item.Status != "Closed")
+                                        {
+                                            <a asp-page="/Admin/Assign" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">
+                                                @(item.AssignedAgentId is null ? "Assign" : "Reassign")
+                                            </a>
+                                        }
+                                    </div>
                                 </td>
                             </tr>
                         }

@@ -15,16 +15,16 @@ public class AssignModel : PageModel
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly INotificationService _notifications;
+    private readonly ITicketAssignmentService _assignmentService;
 
     public AssignModel(
         ApplicationDbContext context,
         UserManager<ApplicationUser> userManager,
-        INotificationService notifications)
+        ITicketAssignmentService assignmentService)
     {
         _context = context;
         _userManager = userManager;
-        _notifications = notifications;
+        _assignmentService = assignmentService;
     }
 
     public Ticket Ticket { get; private set; } = default!;
@@ -47,70 +47,18 @@ public class AssignModel : PageModel
         if (!await LoadAsync(id))
             return NotFound();
 
-        // 1. The ticket must not be closed
-        if (Ticket.Status == "Closed")
+        var adminId = _userManager.GetUserId(User);
+        if (adminId is null)
+            return Challenge();
+
+        var result = await _assignmentService.AssignAgentAsync(Ticket, AgentId, adminId);
+        if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, "A closed ticket cannot be assigned.");
+            ModelState.AddModelError(string.Empty, result.Message);
             return Page();
         }
 
-        // 2. An agent must be chosen
-        if (string.IsNullOrEmpty(AgentId))
-        {
-            ModelState.AddModelError(string.Empty, "Please choose an agent.");
-            return Page();
-        }
-
-        // 3. The chosen user must be an ACTIVE support agent
-        //    (checked on the server, the dropdown alone is not enough)
-        var agent = await _userManager.FindByIdAsync(AgentId);
-        if (agent is null || !agent.IsActive || !await _userManager.IsInRoleAsync(agent, "SupportAgent"))
-        {
-            ModelState.AddModelError(string.Empty, "The selected user is not an active support agent.");
-            return Page();
-        }
-
-        // 4. It must be a different agent
-        if (Ticket.AssignedAgentId == agent.Id)
-        {
-            ModelState.AddModelError(string.Empty, "The ticket is already assigned to this agent.");
-            return Page();
-        }
-
-        var adminId = _userManager.GetUserId(User)!;
-        var previousAgentId = Ticket.AssignedAgentId;
-
-        // 5. Assign
-        Ticket.AssignedAgentId = agent.Id;
-        Ticket.UpdatedAt = DateTime.UtcNow;
-
-        // 6. Write it in the ticket history (the status stays the same, the note explains it)
-        _context.TicketStatusHistories.Add(new TicketStatusHistory
-        {
-            TicketId = Ticket.Id,
-            OldStatus = Ticket.Status,
-            NewStatus = Ticket.Status,
-            ChangedById = adminId,
-            Note = previousAgentId is null
-                ? $"Assigned to {agent.FullName}."
-                : $"Reassigned to {agent.FullName}."
-        });
-
-        // 7. Notifications: new agent, requester, and the previous agent (if any)
-        _notifications.Add(agent.Id, Ticket.Id,
-            $"Ticket {Ticket.TicketNumber} was assigned to you.");
-        _notifications.Add(Ticket.RequesterId, Ticket.Id,
-            $"Your ticket {Ticket.TicketNumber} was assigned to {agent.FullName}.");
-        if (previousAgentId is not null)
-        {
-            _notifications.Add(previousAgentId, Ticket.Id,
-                $"Ticket {Ticket.TicketNumber} was reassigned to another agent.");
-        }
-
-        // 8. One save: the assignment, the history and the notifications are saved together
-        await _context.SaveChangesAsync();
-
-        TempData["StatusMessage"] = $"Ticket {Ticket.TicketNumber} was assigned to {agent.FullName}.";
+        TempData["StatusMessage"] = result.Message;
         return RedirectToPage("/Admin/Tickets");
     }
 
@@ -126,12 +74,7 @@ public class AssignModel : PageModel
             return false;
 
         Ticket = ticket;
-
-        var agents = await _userManager.GetUsersInRoleAsync("SupportAgent");
-        Agents = agents
-            .Where(agent => agent.IsActive)
-            .OrderBy(agent => agent.FullName)
-            .ToList();
+        Agents = await _assignmentService.GetActiveAgentsAsync();
 
         return true;
     }

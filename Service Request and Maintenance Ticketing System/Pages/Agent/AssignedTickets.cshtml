@@ -34,7 +34,7 @@
                 <label for="assignedSearch">Search Tickets</label>
                 <input type="search"
                        id="assignedSearch"
-                       placeholder="Search by ticket number or subject..."
+                       placeholder="Search by ticket number, subject, or requester..."
                        autocomplete="off" />
             </div>
 
@@ -43,7 +43,8 @@
                 <select id="assignedStatusFilter">
                     <option value="">All Statuses</option>
                     <option value="Open">Open</option>
-                    <option value="InProgress">In Progress</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Waiting for Requester">Waiting for Requester</option>
                     <option value="Resolved">Resolved</option>
                     <option value="Closed">Closed</option>
                 </select>
@@ -56,7 +57,7 @@
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
-                    <option value="Critical">Critical</option>
+                    <option value="Urgent">Urgent</option>
                 </select>
             </div>
 
@@ -92,6 +93,9 @@
 
                         @foreach (var ticket in Model.Tickets)
                         {
+                            var priorityKey = (ticket.Priority ?? "Medium").ToLowerInvariant();
+                            var statusKey = (ticket.Status ?? "Open").ToLowerInvariant().Replace(" ", "");
+
                             <tr class="assigned-ticket-row"
                                 data-status="@ticket.Status"
                                 data-priority="@ticket.Priority">
@@ -109,13 +113,13 @@
                                 </td>
 
                                 <td>
-                                    <span class="assigned-priority">
+                                    <span class="assigned-priority priority-@priorityKey">
                                         @ticket.Priority
                                     </span>
                                 </td>
 
                                 <td>
-                                    <span class="assigned-status">
+                                    <span class="assigned-status status-@statusKey">
                                         @ticket.Status
                                     </span>
                                 </td>
