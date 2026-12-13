@@ -11,7 +11,7 @@
             <a class="nav-link">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
         </li>
 
-        <text>@await Component.InvokeAsync("NotificationBell")</text>
+        @await Component.InvokeAsync("NotificationBell")
 
         <li class="nav-item">
             <form class="form-inline" asp-area="" asp-page="/Account/Logout" method="post">
