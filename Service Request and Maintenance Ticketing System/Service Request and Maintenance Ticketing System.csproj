@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Pages\About.cshtml.css" />
     <Compile Include="Pages\Contributors.cshtml.css" />
   </ItemGroup>
 
