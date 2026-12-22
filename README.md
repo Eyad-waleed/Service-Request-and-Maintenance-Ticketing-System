@@ -1,6 +1,6 @@
 # Service Request and Maintenance Ticketing System
 
-A role-based **ASP.NET Core Razor Pages** web application designed to streamline how maintenance issues and service requests are submitted, assigned, tracked, and resolved. The platform connects **Requesters**, **Maintenance Agents**, and **Administrators** in a single workflow with location and category tagging, file attachments, comments, full status audit trails, and real-time in-app notifications.
+A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to streamline how maintenance issues and service requests are submitted, assigned, tracked, and resolved. The platform connects **Requesters**, **Support Agents**, and **Administrators** in a single workflow with category dropdowns and location tagging, validated photo attachments with inline previews, staff-only internal notes, full status audit trails, and in-app notifications.
 
 ---
 
@@ -19,12 +19,13 @@ A role-based **ASP.NET Core Razor Pages** web application designed to streamline
 
 ## Key Features
 
-- **End-to-End Ticket Lifecycle:** Create service requests, assign them to agents, update progress, and track every transition automatically via `TicketStatusHistory`.
-- **Category & Location Tagging:** Classify issues under admin-managed categories (`TicketCategory`) with explicit physical location details for faster dispatch.
-- **Collaboration & File Uploads:** Communicate directly inside tickets using threaded comments (`TicketComment`) and attach supporting photos or documents (`TicketAttachment`).
-- **In-App Notification System:** Powered by `NotificationService`, a navbar **Notification Bell** (`NotificationBellViewComponent`), and a dedicated **Notifications** page.
-- **Role-Based Access Control (RBAC):** Built on **ASP.NET Core Identity** with a custom `ApplicationUser`, account management pages, and custom `AccessDenied` handling.
-- **Admin Oversight & Reporting:** Centralized ticket queue, agent assignment workflow, category management (CRUD), user administration, and an operational reports dashboard.
+- **End-to-End Ticket Lifecycle:** Create service requests with active-category dropdowns, assign them to agents, update progress (`Open`, `In Progress`, `Waiting for Requester`, `Resolved`, `Closed`), confirm resolution or reopen tickets, and track every transition automatically via `TicketStatusHistory`.
+- **Category & Location Tagging:** Classify issues under admin-managed, soft-toggleable categories (`TicketCategory`) with explicit physical location details for faster dispatch.
+- **Secure Photo Attachments & Inline Previews:** Upload optional JPEG, PNG, GIF, or WebP images (up to 5 MB) validated by extension, MIME type, and magic-byte signatures, stored privately in `App_Data/TicketUploads/`, and rendered with inline previews and secure downloads on `Tickets/Details`.
+- **Staff-Only Internal Notes:** Internal collaboration notes (`TicketComment` with `IsInternal = true`) are strictly restricted to `SupportAgent` and `Administrator` users and never leaked to requesters.
+- **In-App Notification System:** Powered by `NotificationService`, a navbar **Notification Bell** (`NotificationBellViewComponent`), and a dedicated **Notifications** page — notifying admins on new tickets, agents and requesters on assignment/reassignment, requesters on status changes, and both sides on closure or reopening.
+- **Role-Based Access Control & Security:** Built on **ASP.NET Core Identity** (`ApplicationUser`) with immediate session revocation (`SecurityStampValidatorOptions`), account lockout, deactivated-account enumeration defense, security response headers (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`), and custom `AccessDenied` / `Error` pages.
+- **Admin Oversight & Reporting:** Centralized ticket queue, agent assignment workflow (via `TicketAssignmentService`), category management, user administration with self-lockout protection, and a Chart.js operational reports dashboard.
 
 ---
 
@@ -32,21 +33,23 @@ A role-based **ASP.NET Core Razor Pages** web application designed to streamline
 
 ### Requesters (End Users)
 - Register, sign in, and update personal profile details.
-- Submit new maintenance/service tickets with a category, location, description, and file attachments.
-- Track personal submissions from the **My Requests** dashboard.
-- View full ticket details, comment on updates, and follow status history.
+- Submit new maintenance/service tickets using an active-category dropdown, priority level, location, description, and optional photo attachment.
+- Track personal submissions from the **My Requests** dashboard with status, priority, category, and date filters.
+- View ticket details, preview/download attached photos, follow status history, confirm resolution (`Resolved` → `Closed`), or reopen `Resolved`/`Closed` tickets.
+- Receive in-app notifications when a ticket is assigned, changes status, is closed, or is reopened.
 
-### Maintenance / Support Agents
-- Access a dedicated **Assigned Tickets** queue displaying tasks routed to them.
-- Review issue locations, descriptions, and attachments.
-- Update ticket statuses and log progress via the **Update Ticket** page.
+### Support Agents
+- Access a dedicated **Assigned Tickets** queue with live client-side search, status, and priority filtering.
+- Review ticket details, locations, and attached photos.
+- Update ticket statuses, enter required resolution summaries when marking tickets `Resolved` or `Closed`, and add staff-only internal notes via the **Update Ticket** page.
 
 ### Administrators
 - Monitor all tickets across the platform from the **Admin Tickets** dashboard.
-- Assign incoming tickets to available agents.
-- Create, view, and edit ticket categories.
-- Manage user accounts and roles.
-- Review operational metrics via the **Reports** page.
+- Assign or reassign incoming tickets to active support agents (from `/Admin/Assign` or inline on `/Tickets/Details`).
+- Create, edit, and activate/deactivate ticket categories (categories are soft-toggled to preserve ticket history).
+- Manage user accounts, roles, and active status with immediate sign-out on deactivation/role change and self-lockout protection.
+- Review operational KPIs and a ticket status breakdown chart via the **Reports** page.
+- Receive in-app notifications whenever a new ticket is submitted.
 
 ---
 
@@ -54,17 +57,17 @@ A role-based **ASP.NET Core Razor Pages** web application designed to streamline
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Framework** | ASP.NET Core Razor Pages, View Components |
-| **Language** | C# |
-| **Database & ORM** | SQL Server, Entity Framework Core (Code-First Migrations + `DbInitializer`) |
-| **Authentication** | ASP.NET Core Identity (`ApplicationUser`) |
-| **Frontend** | Bootstrap 5, jQuery, jQuery Validation (Unobtrusive), Custom CSS/JS |
+| **Framework** | ASP.NET Core 9.0 Razor Pages, View Components |
+| **Language** | C# (`.NET 9.0`, Nullable Reference Types enabled) |
+| **Database & ORM** | SQL Server / LocalDB, Entity Framework Core `9.0.22` (Code-First Migrations + `DbInitializer`) |
+| **Authentication** | ASP.NET Core Identity `9.0.22` (`ApplicationUser`, Roles, Security Stamp Validation) |
+| **Frontend** | Bootstrap 5, Bootstrap Icons, Chart.js (`Admin/Reports`), jQuery, Unobtrusive Validation, Custom CSS/JS |
 
 ---
 
 ## Database Schema & Entities
 
-A visual entity-relationship diagram is included in the repository root: [`ER Diagram.pdf`](./ER%20Diagram.pdf).
+A visual entity-relationship diagram is included in the repository root: [`ER Diagram.pdf`](./ER%20Diagram.pdf). A full A–Z technical handbook is also available in [`Project Documentation.pdf`](./Project%20Documentation.pdf).
 
 ### Core Models
 
@@ -73,8 +76,8 @@ A visual entity-relationship diagram is included in the repository root: [`ER Di
 | `ApplicationUser` | Extends `IdentityUser` with application-specific user profile attributes. |
 | `Ticket` | Core service/maintenance request record including category, location, requester, assignee, and status. |
 | `TicketCategory` | Admin-configurable categories used to classify incoming service requests. |
-| `TicketComment` | User, agent, and admin comments associated with a ticket. |
-| `TicketAttachment` | Metadata and references for files uploaded to a ticket. |
+| `TicketComment` | Staff-only internal notes (`IsInternal`) visible to `SupportAgent` and `Administrator` users. |
+| `TicketAttachment` | Metadata and stored file references for validated images uploaded to `App_Data/TicketUploads/`. |
 | `TicketStatusHistory` | Audit log tracking status transitions over a ticket's lifecycle. |
 | `Notification` | User notifications triggered by ticket events and updates. |
 
@@ -97,6 +100,8 @@ Service-Request-and-Maintenance-Ticketing-System/
 ├── Project Documentation.pdf
 ├── Service Request and Maintenance Ticketing System.sln
 └── Service Request and Maintenance Ticketing System/
+    ├── App_Data/
+    │   └── TicketUploads/    # Private attachment storage (outside wwwroot)
     ├── Areas/
     │   └── Identity/
     ├── Data/
@@ -151,7 +156,7 @@ Service-Request-and-Maintenance-Ticketing-System/
 
 ### Prerequisites
 
-- **.NET SDK** matching the target framework specified in `Service Request and Maintenance Ticketing System.csproj`
+- **.NET 9.0 SDK** (matching `<TargetFramework>net9.0</TargetFramework>` in `Service Request and Maintenance Ticketing System.csproj`)
 - **SQL Server** or **SQL Server Express LocalDB**
 - **Visual Studio 2022+** (recommended) or the **.NET CLI** with `dotnet-ef` installed
 
@@ -184,6 +189,16 @@ dotnet run
 
 Or open `Service Request and Maintenance Ticketing System.sln` in Visual Studio and press **F5**.
 
+### Demo Accounts (Development Environment Only)
+
+In `Development`, `DbInitializer.cs` automatically seeds roles, starter categories, and three demo accounts (demo accounts are **not** seeded in Production):
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Administrator** | `admin@ticketing.local` | `Admin@12345` |
+| **SupportAgent** | `agent@ticketing.local` | `Agent@12345` |
+| **Requester** | `user@ticketing.local` | `User@12345` |
+
 ---
 
 ## Contributors
@@ -195,7 +210,7 @@ Or open `Service Request and Maintenance Ticketing System.sln` in Visual Studio 
 - **Database** — ER diagram design, SQL Server schema, Entity Framework Core models, and migrations
   - Aley Mohamed Sherif Bassel (`20251701525`)
   - Eyad Waleed Ali Hassan (`20251701506`)
-- **Backend** — ASP.NET Core Razor Pages handlers, Identity & roles, DTOs, and notification services
+- **Backend** — ASP.NET Core Razor Pages handlers, Identity & roles, assignment & notification services
   - Eyad Waleed Ali Hassan (`20251701506`)
   - Aley Mohamed Sherif Bassel (`20251701525`)
   - Mostafa Ahmed Mostafa Rabie (`20251701536`)
