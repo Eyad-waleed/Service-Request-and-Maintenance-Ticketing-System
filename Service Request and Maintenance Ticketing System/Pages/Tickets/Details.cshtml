@@ -75,6 +75,11 @@
             </div>
 
             <div>
+                <strong>Location</strong>
+                <p>@(string.IsNullOrWhiteSpace(Model.Ticket.Location) ? "Not Available" : Model.Ticket.Location)</p>
+            </div>
+
+            <div>
                 <strong>Priority</strong>
                 <p>@Model.Ticket.Priority</p>
             </div>
