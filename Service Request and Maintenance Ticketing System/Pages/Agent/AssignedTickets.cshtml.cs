@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Service_Request_and_Maintenance_Ticketing_System.Data;
@@ -23,22 +24,26 @@ public class AssignedTicketsModel : PageModel
 
     public IList<Ticket> Tickets { get; private set; } = [];
 
-    public async Task OnGetAsync()
+    public async Task<IActionResult> OnGetAsync()
     {
-        var userId = _userManager.GetUserId(User);
-
-        var query = _context.Tickets
-            .Include(ticket => ticket.Category)
-            .Include(ticket => ticket.Requester)
-            .AsQueryable();
-
-        if (!User.IsInRole("Administrator"))
+        if (User.IsInRole("Administrator"))
         {
-            query = query.Where(ticket => ticket.AssignedAgentId == userId);
+            return RedirectToPage("/Admin/Tickets");
         }
 
-        Tickets = await query
+        var userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        Tickets = await _context.Tickets
+            .Include(ticket => ticket.Category)
+            .Include(ticket => ticket.Requester)
+            .Where(ticket => ticket.AssignedAgentId == userId)
             .OrderByDescending(ticket => ticket.CreatedAt)
             .ToListAsync();
+
+        return Page();
     }
 }
