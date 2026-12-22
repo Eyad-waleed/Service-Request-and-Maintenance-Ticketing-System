@@ -51,8 +51,16 @@
             <div class="row g-2 align-items-end">
 
             <div class="col-sm-4 col-md-2">
-                <label asp-for="CategoryId" class="form-label text-white-50 mb-1">Category ID</label>
-                <input asp-for="CategoryId" type="number" min="1" class="form-control bg-dark text-white border-secondary" placeholder="Any" />
+                <label asp-for="CategoryId" class="form-label text-white-50 mb-1">Category</label>
+                <select asp-for="CategoryId" class="form-select bg-dark text-white border-secondary">
+                    <option value="">All Categories</option>
+                    <option value="1">IT & Networking</option>
+                    <option value="2">Electrical</option>
+                    <option value="3">Plumbing</option>
+                    <option value="4">HVAC</option>
+                    <option value="5">General Maintenance</option>
+                </select>
+
             </div>
 
             <div class="col-sm-6 col-md-2">
