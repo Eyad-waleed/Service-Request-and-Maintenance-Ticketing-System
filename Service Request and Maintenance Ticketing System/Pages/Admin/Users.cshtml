@@ -27,6 +27,7 @@
                         <th>Department</th>
                         <th>Role</th>
                         <th>Active</th>
+                        <th>Locked Out</th>
                         <th>Created</th>
                         <th></th>
                     </tr>
@@ -67,17 +68,40 @@
                                     <span class="badge bg-secondary">Inactive</span>
                                 }
                             </td>
+                            <td>
+                                @if (row.IsLockedOut)
+                                {
+                                    <span class="badge bg-danger">Locked Out</span>
+                                    if (row.LockoutEnd.HasValue)
+                                    {
+                                        <div class="small text-muted">Until @row.LockoutEnd.Value.ToLocalTime().ToString("g")</div>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">No</span>
+                                }
+                            </td>
                             <td>@row.User.CreatedAt.ToLocalTime().ToString("g")</td>
                             <td>
-                                @if (row.User.Id != Model.CurrentUserId)
-                                {
-                                    <form method="post" asp-page-handler="ToggleActive">
-                                        <input type="hidden" name="id" value="@row.User.Id" />
-                                        <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
-                                            @(row.User.IsActive ? "Deactivate" : "Activate")
-                                        </button>
-                                    </form>
-                                }
+                                <div class="d-flex gap-2">
+                                    @if (row.IsLockedOut)
+                                    {
+                                        <form method="post" asp-page-handler="Unlock">
+                                            <input type="hidden" name="id" value="@row.User.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-warning">Unlock</button>
+                                        </form>
+                                    }
+                                    @if (row.User.Id != Model.CurrentUserId)
+                                    {
+                                        <form method="post" asp-page-handler="ToggleActive">
+                                            <input type="hidden" name="id" value="@row.User.Id" />
+                                            <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                                @(row.User.IsActive ? "Deactivate" : "Activate")
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
                             </td>
                         </tr>
                     }

@@ -20,11 +20,13 @@ public class UsersModel : PageModel
         _context = context;
     }
 
-    // One row of the table: the user and his role
+    // One row of the table: the user, role, and lockout status
     public class UserRow
     {
         public ApplicationUser User { get; set; } = default!;
         public string Role { get; set; } = string.Empty;
+        public bool IsLockedOut { get; set; }
+        public DateTimeOffset? LockoutEnd { get; set; }
     }
 
     public List<UserRow> Rows { get; private set; } = new();
@@ -48,17 +50,26 @@ public class UsersModel : PageModel
         foreach (var user in users)
         {
             var roles = await _userManager.GetRolesAsync(user);
+            var isLockedOut = await _userManager.IsLockedOutAsync(user);
             Rows.Add(new UserRow
             {
                 User = user,
-                Role = roles.FirstOrDefault() ?? "Requester"
+                Role = roles.FirstOrDefault() ?? "Requester",
+                IsLockedOut = isLockedOut,
+                LockoutEnd = isLockedOut ? user.LockoutEnd : null
             });
         }
     }
 
     // Activate / deactivate a user
-    public async Task<IActionResult> OnPostToggleActiveAsync(string id)
+    public async Task<IActionResult> OnPostToggleActiveAsync(string? id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            ErrorMessage = "Invalid user ID.";
+            return RedirectToPage();
+        }
+
         // An admin must not lock himself out
         if (id == _userManager.GetUserId(User))
         {
@@ -85,17 +96,60 @@ public class UsersModel : PageModel
         else
         {
             // Changing the security stamp signs the user out right away
-            await _userManager.UpdateSecurityStampAsync(user);
+            var stampResult = await _userManager.UpdateSecurityStampAsync(user);
+            if (!stampResult.Succeeded)
+            {
+                ErrorMessage = string.Join(" ", stampResult.Errors.Select(e => e.Description));
+                return RedirectToPage();
+            }
+
             StatusMessage = $"{user.FullName} was deactivated." + await OpenTicketsWarningAsync(user);
         }
 
         return RedirectToPage();
     }
 
-    // Change the role of a user
-    public async Task<IActionResult> OnPostChangeRoleAsync(string id, string role)
+    // Unlock a locked-out user
+    public async Task<IActionResult> OnPostUnlockAsync(string? id)
     {
-        if (!DbInitializer.Roles.Contains(role))
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            ErrorMessage = "Invalid user ID.";
+            return RedirectToPage();
+        }
+
+        var user = await _userManager.FindByIdAsync(id);
+        if (user is null)
+            return NotFound();
+
+        var unlockResult = await _userManager.SetLockoutEndDateAsync(user, null);
+        if (!unlockResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", unlockResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
+
+        var resetResult = await _userManager.ResetAccessFailedCountAsync(user);
+        if (!resetResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", resetResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
+
+        StatusMessage = $"{user.FullName} has been unlocked.";
+        return RedirectToPage();
+    }
+
+    // Change the role of a user
+    public async Task<IActionResult> OnPostChangeRoleAsync(string? id, string? role)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            ErrorMessage = "Invalid user ID.";
+            return RedirectToPage();
+        }
+
+        if (string.IsNullOrWhiteSpace(role) || !DbInitializer.Roles.Contains(role))
         {
             ErrorMessage = "Invalid role.";
             return RedirectToPage();
@@ -136,7 +190,12 @@ public class UsersModel : PageModel
         }
 
         // The user must sign in again so the new role is used
-        await _userManager.UpdateSecurityStampAsync(user);
+        var stampResult = await _userManager.UpdateSecurityStampAsync(user);
+        if (!stampResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", stampResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
 
         StatusMessage = $"{user.FullName} is now {role}.";
         if (wasAgent && role != "SupportAgent")
