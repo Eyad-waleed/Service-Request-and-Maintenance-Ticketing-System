@@ -24,9 +24,16 @@
 
             <div class="mb-3">
                 <label asp-for="Ticket.CategoryId" class="form-label"></label>
-                <select asp-for="Ticket.CategoryId" asp-items="Model.Categories" class="form-select">
+                <select asp-for="Ticket.CategoryId" id="categorySelect" class="form-select">
                     <option value="">-- Select a category --</option>
+                    @foreach (var category in Model.CategoryOptions)
+                    {
+                        <option value="@category.Id" data-description="@category.Description">
+                            @category.Name
+                        </option>
+                    }
                 </select>
+                <small id="categoryDescription" class="form-text text-white-50 mt-1 d-none"></small>
                 <span asp-validation-for="Ticket.CategoryId" class="text-danger small"></span>
             </div>
 
@@ -68,4 +75,22 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const select = document.getElementById("categorySelect");
+            const descEl = document.getElementById("categoryDescription");
+            if (!select || !descEl) return;
+
+            const updateDescription = () => {
+                const option = select.options[select.selectedIndex];
+                const text = option?.dataset.description?.trim() || "";
+                descEl.textContent = text;
+                descEl.classList.toggle("d-none", !text);
+                descEl.classList.toggle("d-block", Boolean(text));
+            };
+
+            select.addEventListener("change", updateDescription);
+            updateDescription();
+        })();
+    </script>
 }
