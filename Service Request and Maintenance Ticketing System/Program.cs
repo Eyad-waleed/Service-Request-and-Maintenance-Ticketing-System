@@ -22,7 +22,10 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
-    options.AccessDeniedPath = "/Account/AccessDenied"; // or "/Index" until you create it
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
 // Check the user's security stamp on every request,
@@ -44,7 +47,7 @@ using (var scope = app.Services.CreateScope())
     {
         var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         await context.Database.MigrateAsync();
-        await DbInitializer.SeedAsync(scope.ServiceProvider);
+        await DbInitializer.SeedAsync(scope.ServiceProvider, seedDemoUsers: app.Environment.IsDevelopment());
     }
     catch (Exception ex)
     {
@@ -66,6 +69,17 @@ else
 }
 
 app.UseHttpsRedirection();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers.XFrameOptions = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
+
+app.UseStatusCodePagesWithReExecute("/Error", "?statusCode={0}");
+
 app.UseRouting();
 
 app.UseAuthentication();
@@ -74,11 +88,5 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
-
-app.MapFallback(context =>
-{
-    context.Response.Redirect("/Index");
-    return Task.CompletedTask;
-});
 
 app.Run();

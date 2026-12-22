@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace Service_Request_and_Maintenance_Ticketing_System.Model; // change to .Models if needed
+namespace Service_Request_and_Maintenance_Ticketing_System.Model;
 
 public class TicketComment
 {

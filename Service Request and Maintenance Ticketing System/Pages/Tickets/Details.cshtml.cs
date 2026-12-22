@@ -226,7 +226,7 @@ public class DetailsModel : PageModel
         return RedirectToPage(new { id = ticket.Id });
     }
 
-    public async Task<IActionResult> OnGetAttachmentAsync(int id, int attachmentId)
+    public async Task<IActionResult> OnGetAttachmentAsync(int id, int attachmentId, bool download = true)
     {
         var currentUserId = _userManager.GetUserId(User);
         if (currentUserId is null)
@@ -253,6 +253,23 @@ public class DetailsModel : PageModel
         var downloadFileName = Path.GetFileName(attachment.FileName);
         if (string.IsNullOrWhiteSpace(downloadFileName))
             downloadFileName = "attachment";
+
+        Response.Headers.XContentTypeOptions = "nosniff";
+
+        if (!download)
+        {
+            var inlineContentType = attachment.ContentType?.ToLowerInvariant() switch
+            {
+                "image/jpeg" => "image/jpeg",
+                "image/png" => "image/png",
+                "image/gif" => "image/gif",
+                "image/webp" => "image/webp",
+                _ => null
+            };
+
+            if (inlineContentType is not null)
+                return PhysicalFile(filePath, inlineContentType);
+        }
 
         return PhysicalFile(filePath, "application/octet-stream", downloadFileName);
     }

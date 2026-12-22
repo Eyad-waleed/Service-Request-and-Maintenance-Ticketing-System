@@ -71,7 +71,12 @@ public class UsersModel : PageModel
             return NotFound();
 
         user.IsActive = !user.IsActive;
-        await _userManager.UpdateAsync(user);
+        var updateResult = await _userManager.UpdateAsync(user);
+        if (!updateResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", updateResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
 
         if (user.IsActive)
         {
@@ -116,8 +121,19 @@ public class UsersModel : PageModel
 
         var wasAgent = currentRoles.Contains("SupportAgent");
 
-        await _userManager.RemoveFromRolesAsync(user, currentRoles);
-        await _userManager.AddToRoleAsync(user, role);
+        var removeResult = await _userManager.RemoveFromRolesAsync(user, currentRoles);
+        if (!removeResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", removeResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
+
+        var addResult = await _userManager.AddToRoleAsync(user, role);
+        if (!addResult.Succeeded)
+        {
+            ErrorMessage = string.Join(" ", addResult.Errors.Select(e => e.Description));
+            return RedirectToPage();
+        }
 
         // The user must sign in again so the new role is used
         await _userManager.UpdateSecurityStampAsync(user);

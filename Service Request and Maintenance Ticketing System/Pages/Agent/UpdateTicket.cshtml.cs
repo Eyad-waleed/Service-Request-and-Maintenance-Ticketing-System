@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -5,32 +6,49 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Service_Request_and_Maintenance_Ticketing_System.Data;
 using Service_Request_and_Maintenance_Ticketing_System.Model;
+using Service_Request_and_Maintenance_Ticketing_System.Services;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Agent;
 
 [Authorize(Roles = "SupportAgent,Administrator")]
 public class UpdateTicketModel : PageModel
 {
+    private static readonly string[] ValidStatuses =
+    [
+        "Open",
+        "In Progress",
+        "Waiting for Requester",
+        "Resolved",
+        "Closed"
+    ];
+
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly INotificationService _notifications;
 
     public UpdateTicketModel(
         ApplicationDbContext context,
-        UserManager<ApplicationUser> userManager)
+        UserManager<ApplicationUser> userManager,
+        INotificationService notifications)
     {
         _context = context;
         _userManager = userManager;
+        _notifications = notifications;
     }
 
     public Ticket Ticket { get; private set; } = default!;
 
     [BindProperty]
+    [Required]
+    [StringLength(30)]
     public string Status { get; set; } = string.Empty;
 
     [BindProperty]
+    [StringLength(2000)]
     public string? ResolutionSummary { get; set; }
 
     [BindProperty]
+    [StringLength(2000)]
     public string? InternalNote { get; set; }
 
     public async Task<IActionResult> OnGetAsync(int id)
@@ -53,11 +71,32 @@ public class UpdateTicketModel : PageModel
             return NotFound();
         }
 
-        var userId = _userManager.GetUserId(User)!;
+        if (!ValidStatuses.Contains(Status))
+        {
+            ModelState.AddModelError(nameof(Status), "Select a valid ticket status.");
+        }
+
+        if ((Status == "Resolved" || Status == "Closed") && string.IsNullOrWhiteSpace(ResolutionSummary))
+        {
+            ModelState.AddModelError(nameof(ResolutionSummary),
+                "Please enter a resolution summary when setting status to Resolved or Closed.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return Page();
+        }
+
+        var userId = _userManager.GetUserId(User);
+        if (userId is null)
+            return Challenge();
+
         var oldStatus = Ticket.Status;
+        var trimmedResolution = string.IsNullOrWhiteSpace(ResolutionSummary) ? null : ResolutionSummary.Trim();
+        var trimmedNote = string.IsNullOrWhiteSpace(InternalNote) ? null : InternalNote.Trim();
 
         Ticket.Status = Status;
-        Ticket.ResolutionSummary = ResolutionSummary;
+        Ticket.ResolutionSummary = trimmedResolution;
         Ticket.UpdatedAt = DateTime.UtcNow;
 
         if (Status == "Resolved" && Ticket.ResolvedAt is null)
@@ -73,17 +112,25 @@ public class UpdateTicketModel : PageModel
                 OldStatus = oldStatus,
                 NewStatus = Status,
                 ChangedById = userId,
-                Note = InternalNote
+                Note = null
             });
+
+            if (!string.IsNullOrEmpty(Ticket.RequesterId) && Ticket.RequesterId != userId)
+            {
+                _notifications.Add(
+                    Ticket.RequesterId,
+                    Ticket.Id,
+                    $"Your ticket {Ticket.TicketNumber} status changed from {oldStatus} to {Status}.");
+            }
         }
 
-        if (!string.IsNullOrWhiteSpace(InternalNote))
+        if (trimmedNote is not null)
         {
             _context.TicketComments.Add(new TicketComment
             {
                 TicketId = Ticket.Id,
                 AuthorId = userId,
-                Message = InternalNote,
+                Message = trimmedNote,
                 IsInternal = true
             });
         }

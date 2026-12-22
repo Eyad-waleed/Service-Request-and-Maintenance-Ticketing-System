@@ -47,37 +47,37 @@ public class LoginModel : PageModel
         if (!ModelState.IsValid)
             return Page();
 
-        var user = await _userManager.FindByEmailAsync(Input.Email);
+        var user = await _userManager.FindByEmailAsync(Input.Email.Trim());
         if (user is null)
         {
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
             return Page();
         }
 
-        //Uncomment if ApplicationUser has an IsActive property:
-         if (!user.IsActive)
-        {
-            ModelState.AddModelError(string.Empty, "This account has been deactivated.");
-            return Page();
-        }
-
-        var result = await _signInManager.PasswordSignInAsync(
-            user.UserName!,
+        var checkResult = await _signInManager.CheckPasswordSignInAsync(
+            user,
             Input.Password,
-            Input.RememberMe,
             lockoutOnFailure: true);
 
-        if (result.IsLockedOut)
+        if (checkResult.IsLockedOut)
         {
             ModelState.AddModelError(string.Empty, "Account temporarily locked due to failed attempts. Try again later.");
             return Page();
         }
 
-        if (!result.Succeeded)
+        if (!checkResult.Succeeded)
         {
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
             return Page();
         }
+
+        if (!user.IsActive)
+        {
+            ModelState.AddModelError(string.Empty, "This account has been deactivated.");
+            return Page();
+        }
+
+        await _signInManager.SignInAsync(user, Input.RememberMe);
 
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl);

@@ -24,7 +24,9 @@
 
             <div class="mb-3">
                 <label asp-for="Ticket.CategoryId" class="form-label"></label>
-                <input asp-for="Ticket.CategoryId" type="number" min="1" class="form-control" placeholder="Enter category ID" />
+                <select asp-for="Ticket.CategoryId" asp-items="Model.Categories" class="form-select">
+                    <option value="">-- Select a category --</option>
+                </select>
                 <span asp-validation-for="Ticket.CategoryId" class="text-danger small"></span>
             </div>
 

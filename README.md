@@ -84,6 +84,8 @@ A visual entity-relationship diagram is included in the repository root: [`ER Di
 3. `AddTicketingEntities` — Tickets, comments, attachments, and status history
 4. `AddTicketLocation` — Physical location tracking on tickets
 5. `AddNotifications` — In-app notification persistence
+6. `MakeTicketNumberComputed` — Computed ticket number column
+7. `UseGuidTicketNumber` — GUID-based unique ticket number generation
 
 ---
 
@@ -96,10 +98,6 @@ Service-Request-and-Maintenance-Ticketing-System/
 └── Service Request and Maintenance Ticketing System/
     ├── Areas/
     │   └── Identity/
-    ├── DTOs/
-    │   └── TicketResponseDto.cs
-    ├── Dtos/
-    │   └── CreateTicketDto.cs
     ├── Data/
     │   ├── ApplicationDbContext.cs
     │   ├── DbInitializer.cs
@@ -119,11 +117,13 @@ Service-Request-and-Maintenance-Ticketing-System/
     │   ├── Notifications/    # Index
     │   ├── Shared/           # _Layout, _LoginPartial, NotificationBell component
     │   ├── Tickets/          # Create, Details, MyRequests
+    │   ├── About.cshtml
+    │   ├── Contributors.cshtml
     │   ├── Index.cshtml
-    │   ├── Privacy.cshtml
     │   └── Error.cshtml
     ├── Services/
-    │   └── NotificationService.cs
+    │   ├── NotificationService.cs
+    │   └── TicketAssignmentService.cs
     ├── ViewComponents/
     │   └── NotificationBellViewComponent.cs
     ├── wwwroot/              # Static assets (Bootstrap, jQuery, site.css, site.js)
@@ -157,7 +157,7 @@ Service-Request-and-Maintenance-Ticketing-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System.git](https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System.git)
+git clone https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System.git
 cd Service-Request-and-Maintenance-Ticketing-System
 ```
 
@@ -198,7 +198,7 @@ Or open `Service Request and Maintenance Ticketing System.sln` in Visual Studio 
   - Eyad Waleed Ali Hassan (`20251701506`)
   - Aley Mohamed Sherif Bassel (`20251701525`)
   - Mostafa Ahmed Mostafa Rabie (`20251701536`)
-  - Mahmoud Walid Mohamed Elgohary (`20251701533`)
+  - Mahmoud Walid Elsayed Elgohary (`20251701533`)
 - **Frontend** — Razor views, Bootstrap layouts, responsive dashboards, and client-side validation
   - Ahmed Ayman Fikry Abdelkhalek (`20251701500`)
   - Seif Refat Hassan Al-Dewany (`20251701519`)

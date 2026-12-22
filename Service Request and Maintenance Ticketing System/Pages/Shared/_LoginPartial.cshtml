@@ -8,7 +8,7 @@
     {
         var currentUser = await UserManager.GetUserAsync(User);
         <li class="nav-item">
-            <a class="nav-link">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
+            <a class="nav-link" asp-page="/Account/Profile">Hello @(currentUser?.FullName ?? User.Identity?.Name)!</a>
         </li>
 
         @await Component.InvokeAsync("NotificationBell")

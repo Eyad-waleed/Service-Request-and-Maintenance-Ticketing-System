@@ -74,81 +74,83 @@
         else
         {
             <!-- TICKETS TABLE -->
-            <div class="assigned-table-wrapper">
+            <div class="admin-table-card p-3">
+                <div class="table-responsive">
 
-                <table class="assigned-table" id="assignedTicketsTable">
+                    <table class="table table-striped table-hover align-middle mb-0" id="assignedTicketsTable">
 
-                    <thead>
-                        <tr>
-                            <th>Ticket</th>
-                            <th>Subject</th>
-                            <th>Requester</th>
-                            <th>Priority</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @foreach (var ticket in Model.Tickets)
-                        {
-                            var priorityKey = (ticket.Priority ?? "Medium").ToLowerInvariant();
-                            var statusKey = (ticket.Status ?? "Open").ToLowerInvariant().Replace(" ", "");
-
-                            <tr class="assigned-ticket-row"
-                                data-status="@ticket.Status"
-                                data-priority="@ticket.Priority">
-
-                                <td class="assigned-ticket-number">
-                                    @ticket.TicketNumber
-                                </td>
-
-                                <td>
-                                    @ticket.Subject
-                                </td>
-
-                                <td>
-                                    @(ticket.Requester?.FullName ?? "Not Available")
-                                </td>
-
-                                <td>
-                                    <span class="assigned-priority priority-@priorityKey">
-                                        @ticket.Priority
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="assigned-status status-@statusKey">
-                                        @ticket.Status
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <div class="assigned-actions">
-
-                                        <a asp-page="/Tickets/Details"
-                                           asp-route-id="@ticket.Id"
-                                           class="assigned-btn assigned-btn-outline">
-                                            Details
-                                        </a>
-
-                                        <a asp-page="/Agent/UpdateTicket"
-                                           asp-route-id="@ticket.Id"
-                                           class="assigned-btn assigned-btn-primary">
-                                            Update
-                                        </a>
-
-                                    </div>
-                                </td>
-
+                        <thead>
+                            <tr>
+                                <th>Ticket</th>
+                                <th>Subject</th>
+                                <th>Requester</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
                             </tr>
-                        }
+                        </thead>
 
-                    </tbody>
+                        <tbody>
 
-                </table>
+                            @foreach (var ticket in Model.Tickets)
+                            {
+                                var priorityKey = (ticket.Priority ?? "Medium").ToLowerInvariant();
+                                var statusKey = (ticket.Status ?? "Open").ToLowerInvariant().Replace(" ", "");
 
+                                <tr class="assigned-ticket-row"
+                                    data-status="@ticket.Status"
+                                    data-priority="@ticket.Priority">
+
+                                    <td class="fw-semibold">
+                                        @ticket.TicketNumber
+                                    </td>
+
+                                    <td>
+                                        @ticket.Subject
+                                    </td>
+
+                                    <td>
+                                        @(ticket.Requester?.FullName ?? "Not Available")
+                                    </td>
+
+                                    <td>
+                                        <span class="assigned-priority priority-@priorityKey">
+                                            @ticket.Priority
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge status-@statusKey">
+                                            @ticket.Status
+                                        </span>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-2">
+
+                                            <a asp-page="/Tickets/Details"
+                                               asp-route-id="@ticket.Id"
+                                               class="btn btn-sm btn-outline-info">
+                                                Details
+                                            </a>
+
+                                            <a asp-page="/Agent/UpdateTicket"
+                                               asp-route-id="@ticket.Id"
+                                               class="btn btn-sm btn-outline-success">
+                                                Update
+                                            </a>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
             </div>
 
             <p id="assignedNoResults"

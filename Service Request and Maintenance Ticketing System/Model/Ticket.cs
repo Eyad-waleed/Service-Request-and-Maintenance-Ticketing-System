@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Model;
 
@@ -6,7 +6,6 @@ public class Ticket
 {
     public int Id { get; set; }
 
-    
     [Required]
     [StringLength(50)]
     [Display(Name = "Ticket Number")]

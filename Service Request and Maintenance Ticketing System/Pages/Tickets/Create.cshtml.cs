@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Service_Request_and_Maintenance_Ticketing_System.Data;
 using Service_Request_and_Maintenance_Ticketing_System.Model;
+using Service_Request_and_Maintenance_Ticketing_System.Services;
 
 namespace Service_Request_and_Maintenance_Ticketing_System.Pages.Tickets;
 
@@ -17,19 +19,24 @@ public class CreateModel : PageModel
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IWebHostEnvironment _environment;
+    private readonly INotificationService _notifications;
 
     public CreateModel(
         ApplicationDbContext context,
         UserManager<ApplicationUser> userManager,
-        IWebHostEnvironment environment)
+        IWebHostEnvironment environment,
+        INotificationService notifications)
     {
         _context = context;
         _userManager = userManager;
         _environment = environment;
+        _notifications = notifications;
     }
 
     [BindProperty]
     public TicketInput Ticket { get; set; } = new();
+
+    public SelectList Categories { get; private set; } = new(Enumerable.Empty<SelectListItem>());
 
     [TempData]
     public string? StatusMessage { get; set; }
@@ -61,6 +68,11 @@ public class CreateModel : PageModel
         public IFormFile? Attachment { get; set; }
     }
 
+    public async Task OnGetAsync()
+    {
+        await LoadCategoriesAsync();
+    }
+
     public async Task<IActionResult> OnPostAsync()
     {
         if (!new[] { "Low", "Medium", "High", "Urgent" }.Contains(Ticket.Priority))
@@ -78,11 +90,13 @@ public class CreateModel : PageModel
             return Challenge();
 
         if (!ModelState.IsValid)
+        {
+            await LoadCategoriesAsync();
             return Page();
+        }
 
         var now = DateTime.UtcNow;
-        var ticketNumber = $"TKT-{Guid.NewGuid()}"; // e.g., TKT-550e8400-e29b-41d4-a716-446655440000
-                                                    // Or without prefix: var ticketNumber = Guid.NewGuid().ToString();
+        var ticketNumber = $"TKT-{Guid.NewGuid()}";
 
         var ticket = new Ticket
         {
@@ -114,6 +128,18 @@ public class CreateModel : PageModel
                 ChangedAt = now,
                 Note = "Ticket created."
             });
+
+            var admins = await _userManager.GetUsersInRoleAsync("Administrator");
+            foreach (var admin in admins)
+            {
+                if (admin.IsActive && admin.Id != requesterId)
+                {
+                    _notifications.Add(
+                        admin.Id,
+                        ticket.Id,
+                        $"New ticket {ticket.TicketNumber} created: {ticket.Subject}.");
+                }
+            }
 
             if (Ticket.Attachment is not null)
             {
@@ -159,6 +185,18 @@ public class CreateModel : PageModel
         }
 
         return RedirectToPage("/Tickets/Details", new { id = ticket.TicketNumber });
+    }
+
+    private async Task LoadCategoriesAsync()
+    {
+        var categories = await _context.TicketCategory
+            .AsNoTracking()
+            .Where(category => category.IsActive)
+            .OrderBy(category => category.Name)
+            .Select(category => new { category.Id, category.Name })
+            .ToListAsync();
+
+        Categories = new SelectList(categories, "Id", "Name", Ticket.CategoryId);
     }
 
     private async Task ValidateAttachmentAsync(IFormFile attachment)

@@ -33,7 +33,7 @@ public class RegisterModel : PageModel
 
         [Required]
         [DataType(DataType.PhoneNumber)]
-        [RegularExpression(@"^\+[1-9]\d{9,14}$", ErrorMessage = "Enter a valid phone number starting with '+' followed by digits only (e.g., +20 11 5162 132).")]
+        [RegularExpression(@"^\+[1-9]\d{9,14}$", ErrorMessage = "Enter a valid phone number starting with '+' followed by 10 to 15 digits only (e.g., +201151621320).")]
         public string? PhoneNumber { get; set; }
 
         [Required, EmailAddress]

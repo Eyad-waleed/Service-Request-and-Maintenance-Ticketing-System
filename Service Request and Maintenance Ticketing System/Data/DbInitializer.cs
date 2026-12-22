@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Service_Request_and_Maintenance_Ticketing_System.Model;
 
@@ -8,10 +8,9 @@ public static class DbInitializer
 {
     public static readonly string[] Roles = { "Requester", "SupportAgent", "Administrator" };
 
-    public static async Task SeedAsync(IServiceProvider services)
+    public static async Task SeedAsync(IServiceProvider services, bool seedDemoUsers = false)
     {
         var context = services.GetRequiredService<ApplicationDbContext>();
-        await context.Database.MigrateAsync();
 
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
@@ -25,10 +24,13 @@ public static class DbInitializer
             }
         }
 
-        // 2. Seed Dev Accounts (one per role)
-        await SeedUserAsync(userManager, "admin@ticketing.local", "Admin@12345", "System Administrator", "Administration", "Administrator");
-        await SeedUserAsync(userManager, "agent@ticketing.local", "Agent@12345", "Support Agent", "IT & Facilities", "SupportAgent");
-        await SeedUserAsync(userManager, "user@ticketing.local", "User@12345", "Demo Requester", "Computer Science", "Requester");
+        // 2. Seed Dev Accounts only in Development (one per role)
+        if (seedDemoUsers)
+        {
+            await SeedUserAsync(userManager, "admin@ticketing.local", "Admin@12345", "System Administrator", "Administration", "Administrator");
+            await SeedUserAsync(userManager, "agent@ticketing.local", "Agent@12345", "Support Agent", "IT & Facilities", "SupportAgent");
+            await SeedUserAsync(userManager, "user@ticketing.local", "User@12345", "Demo Requester", "Computer Science", "Requester");
+        }
 
         // 3. Seed Starter Categories
         if (!await context.TicketCategory.AnyAsync())

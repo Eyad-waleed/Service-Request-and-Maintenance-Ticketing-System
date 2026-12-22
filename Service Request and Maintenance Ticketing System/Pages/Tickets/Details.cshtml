@@ -179,22 +179,71 @@
         <h3>Attachments</h3>
 
         <div id="attachmentsList">
-            <p>No attachments available.</p>
+            @if (Model.Ticket.Attachments.Any())
+            {
+                foreach (var attachment in Model.Ticket.Attachments.OrderBy(a => a.UploadedAt))
+                {
+                    var isImage = attachment.ContentType?.ToLowerInvariant() is
+                        "image/jpeg" or "image/png" or "image/gif" or "image/webp";
+                    var sizeText = attachment.FileSize >= 1024 * 1024
+                        ? $"{attachment.FileSize / (1024.0 * 1024.0):F2} MB"
+                        : $"{Math.Max(1, attachment.FileSize / 1024.0):F0} KB";
+
+                    <div class="comment-item">
+                        <div class="comment-header align-items-center">
+                            <div>
+                                <strong>@attachment.FileName</strong>
+                                <small class="ms-2">@sizeText • @attachment.UploadedAt.ToLocalTime().ToString("g")</small>
+                            </div>
+                            <a asp-page-handler="Attachment"
+                               asp-route-id="@Model.Ticket.Id"
+                               asp-route-attachmentId="@attachment.Id"
+                               asp-route-download="true"
+                               class="btn btn-sm btn-outline-info">
+                                Download
+                            </a>
+                        </div>
+
+                        @if (isImage)
+                        {
+                            var previewUrl = Url.Page("/Tickets/Details", "Attachment", new
+                            {
+                                id = Model.Ticket.Id,
+                                attachmentId = attachment.Id,
+                                download = false
+                            });
+
+                            <div class="mt-2">
+                                <a href="@previewUrl" target="_blank" rel="noopener">
+                                    <img src="@previewUrl"
+                                         alt="@attachment.FileName"
+                                         class="img-fluid rounded border border-secondary"
+                                         style="max-height: 280px;" />
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="mb-0">No attachments available.</p>
+            }
         </div>
 
     </div>
 
-    <!-- COMMENTS -->
-    <div class="ticket-card">
+    @if (isStaff)
+    {
+        <!-- COMMENTS -->
+        <div class="ticket-card">
 
-        <h3>Comments & Notes</h3>
+            <h3>Comments & Notes</h3>
 
-        <div id="commentsList">
+            <div id="commentsList">
 
-            @foreach (var comment in Model.Ticket.Comments
-                .OrderBy(comment => comment.CreatedAt))
-            {
-                if (!comment.IsInternal || isStaff)
+                @foreach (var comment in Model.Ticket.Comments
+                    .OrderBy(comment => comment.CreatedAt))
                 {
                     <div class="comment-item
                         @(comment.IsInternal ? "internal-note" : "")">
@@ -222,11 +271,11 @@
 
                     </div>
                 }
-            }
+
+            </div>
 
         </div>
-
-    </div>
+    }
 
     <!-- STATUS TIMELINE -->
     <div class="ticket-card">
