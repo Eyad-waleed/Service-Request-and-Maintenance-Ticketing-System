@@ -38,6 +38,15 @@ public class CreateModel : PageModel
 
     public SelectList Categories { get; private set; } = new(Enumerable.Empty<SelectListItem>());
 
+    public List<CategoryOption> CategoryOptions { get; private set; } = [];
+
+    public sealed class CategoryOption
+    {
+        public int Id { get; init; }
+        public string Name { get; init; } = string.Empty;
+        public string? Description { get; init; }
+    }
+
     [TempData]
     public string? StatusMessage { get; set; }
 
@@ -189,14 +198,19 @@ public class CreateModel : PageModel
 
     private async Task LoadCategoriesAsync()
     {
-        var categories = await _context.TicketCategory
+        CategoryOptions = await _context.TicketCategory
             .AsNoTracking()
             .Where(category => category.IsActive)
             .OrderBy(category => category.Name)
-            .Select(category => new { category.Id, category.Name })
+            .Select(category => new CategoryOption
+            {
+                Id = category.Id,
+                Name = category.Name,
+                Description = category.Description
+            })
             .ToListAsync();
 
-        Categories = new SelectList(categories, "Id", "Name", Ticket.CategoryId);
+        Categories = new SelectList(CategoryOptions, nameof(CategoryOption.Id), nameof(CategoryOption.Name), Ticket.CategoryId);
     }
 
     private async Task ValidateAttachmentAsync(IFormFile attachment)
