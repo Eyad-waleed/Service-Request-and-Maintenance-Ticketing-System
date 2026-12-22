@@ -98,6 +98,7 @@ A visual entity-relationship diagram is included in the repository root: [`ER Di
 Service-Request-and-Maintenance-Ticketing-System/
 ├── ER Diagram.pdf
 ├── Project Documentation.pdf
+├── Bonus Features Report.pdf
 ├── Service Request and Maintenance Ticketing System.sln
 └── Service Request and Maintenance Ticketing System/
     ├── App_Data/
