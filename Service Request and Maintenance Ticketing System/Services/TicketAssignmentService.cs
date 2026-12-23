@@ -61,14 +61,20 @@ public class TicketAssignmentService : ITicketAssignmentService
         }
 
         var previousAgentId = ticket.AssignedAgentId;
+        var oldStatus = ticket.Status;
 
         ticket.AssignedAgentId = agent.Id;
+        ticket.Status = "In Progress";
+        if (oldStatus == "Resolved")
+        {
+            ticket.ResolvedAt = null;
+        }
         ticket.UpdatedAt = DateTime.UtcNow;
 
         _context.TicketStatusHistories.Add(new TicketStatusHistory
         {
             TicketId = ticket.Id,
-            OldStatus = ticket.Status,
+            OldStatus = oldStatus,
             NewStatus = ticket.Status,
             ChangedById = changedByUserId,
             Note = previousAgentId is null
@@ -81,8 +87,11 @@ public class TicketAssignmentService : ITicketAssignmentService
 
         if (ticket.RequesterId != agent.Id)
         {
-            _notifications.Add(ticket.RequesterId, ticket.Id,
-                $"Your ticket {ticket.TicketNumber} was assigned to {agent.FullName}.");
+            var requesterMessage = oldStatus != "In Progress"
+                ? $"Your ticket {ticket.TicketNumber} was assigned to {agent.FullName} and is now In Progress."
+                : $"Your ticket {ticket.TicketNumber} was assigned to {agent.FullName}.";
+
+            _notifications.Add(ticket.RequesterId, ticket.Id, requesterMessage);
         }
 
         if (previousAgentId is not null)

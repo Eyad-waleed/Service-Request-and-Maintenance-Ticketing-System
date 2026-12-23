@@ -92,16 +92,17 @@ public class UpdateTicketModel : PageModel
             return Challenge();
 
         var oldStatus = Ticket.Status;
+        var now = DateTime.UtcNow;
         var trimmedResolution = string.IsNullOrWhiteSpace(ResolutionSummary) ? null : ResolutionSummary.Trim();
         var trimmedNote = string.IsNullOrWhiteSpace(InternalNote) ? null : InternalNote.Trim();
 
         Ticket.Status = Status;
         Ticket.ResolutionSummary = trimmedResolution;
-        Ticket.UpdatedAt = DateTime.UtcNow;
+        Ticket.UpdatedAt = now;
 
         if (Status == "Resolved" && Ticket.ResolvedAt is null)
         {
-            Ticket.ResolvedAt = DateTime.UtcNow;
+            Ticket.ResolvedAt = now;
         }
 
         if (!string.Equals(oldStatus, Status, StringComparison.OrdinalIgnoreCase))
@@ -112,15 +113,30 @@ public class UpdateTicketModel : PageModel
                 OldStatus = oldStatus,
                 NewStatus = Status,
                 ChangedById = userId,
+                ChangedAt = now,
                 Note = null
             });
 
+            if (Status == "Resolved")
+            {
+                _context.TicketStatusHistories.Add(new TicketStatusHistory
+                {
+                    TicketId = Ticket.Id,
+                    OldStatus = "Resolved",
+                    NewStatus = "Waiting for Requester",
+                    ChangedById = userId,
+                    ChangedAt = now.AddSeconds(1),
+                    Note = "Waiting for the requester to confirm the resolution or reopen the ticket."
+                });
+            }
+
             if (!string.IsNullOrEmpty(Ticket.RequesterId) && Ticket.RequesterId != userId)
             {
-                _notifications.Add(
-                    Ticket.RequesterId,
-                    Ticket.Id,
-                    $"Your ticket {Ticket.TicketNumber} status changed from {oldStatus} to {Status}.");
+                var notificationMessage = Status == "Resolved"
+                    ? $"Your ticket {Ticket.TicketNumber} status changed from {oldStatus} to Resolved. Please confirm the resolution or reopen the ticket."
+                    : $"Your ticket {Ticket.TicketNumber} status changed from {oldStatus} to {Status}.";
+
+                _notifications.Add(Ticket.RequesterId, Ticket.Id, notificationMessage);
             }
         }
 
