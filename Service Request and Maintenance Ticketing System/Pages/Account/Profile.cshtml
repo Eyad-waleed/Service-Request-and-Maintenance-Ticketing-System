@@ -59,8 +59,9 @@
                         <span asp-validation-for="Input.Department" class="text-danger small"></span>
                     </div>
 
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 flex-wrap">
                         <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a asp-page="/Account/Password" asp-route-mode="change" class="btn btn-outline-warning">Change Password</a>
                         <a asp-page="/Index" class="btn btn-outline-light">Cancel</a>
                     </div>
                 </form>

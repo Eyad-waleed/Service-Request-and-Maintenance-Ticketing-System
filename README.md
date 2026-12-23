@@ -19,12 +19,12 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 
 ## Key Features
 
-- **End-to-End Ticket Lifecycle:** Create service requests with active-category dropdowns, assign them to agents, update progress (`Open`, `In Progress`, `Waiting for Requester`, `Resolved`, `Closed`), confirm resolution or reopen tickets, and track every transition automatically via `TicketStatusHistory`.
+- **End-to-End Ticket Lifecycle:** Create service requests with active-category dropdowns and dynamic description hints, auto-transition to `In Progress` on agent assignment, log progress (`Open`, `In Progress`, `Waiting for Requester`, `Resolved`, `Closed`), add a `Waiting for Requester` confirmation timeline step while keeping resolved tickets shown as `Resolved`, confirm resolution or reopen tickets, and track every transition automatically via `TicketStatusHistory`.
 - **Category & Location Tagging:** Classify issues under admin-managed, soft-toggleable categories (`TicketCategory`) with explicit physical location details for faster dispatch.
 - **Secure Photo Attachments & Inline Previews:** Upload optional JPEG, PNG, GIF, or WebP images (up to 5 MB) validated by extension, MIME type, and magic-byte signatures, stored privately in `App_Data/TicketUploads/`, and rendered with inline previews and secure downloads on `Tickets/Details`.
 - **Staff-Only Internal Notes:** Internal collaboration notes (`TicketComment` with `IsInternal = true`) are strictly restricted to `SupportAgent` and `Administrator` users and never leaked to requesters.
 - **In-App Notification System:** Powered by `NotificationService`, a navbar **Notification Bell** (`NotificationBellViewComponent`), and a dedicated **Notifications** page — notifying admins on new tickets, agents and requesters on assignment/reassignment, requesters on status changes, and both sides on closure or reopening.
-- **Role-Based Access Control & Security:** Built on **ASP.NET Core Identity** (`ApplicationUser`) with immediate session revocation (`SecurityStampValidatorOptions`), account lockout, deactivated-account enumeration defense, security response headers (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`), and custom `AccessDenied` / `Error` pages.
+- **Role-Based Access Control & Security:** Built on **ASP.NET Core Identity** (`ApplicationUser`) with a unified `/Account/Password` page (Change, Forgot, and Reset password), immediate session revocation (`SecurityStampValidatorOptions`), account lockout, deactivated-account enumeration defense, security response headers (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`), and custom `AccessDenied` / `Error` pages.
 - **Admin Oversight & Reporting:** Centralized ticket queue, agent assignment workflow (via `TicketAssignmentService`), category management, user administration with self-lockout protection, and a Chart.js operational reports dashboard.
 
 ---
@@ -32,22 +32,22 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 ## User Roles & Workflows
 
 ### Requesters (End Users)
-- Register, sign in, and update personal profile details.
-- Submit new maintenance/service tickets using an active-category dropdown, priority level, location, description, and optional photo attachment.
-- Track personal submissions from the **My Requests** dashboard with status, priority, category, and date filters.
-- View ticket details, preview/download attached photos, follow status history, confirm resolution (`Resolved` → `Closed`), or reopen `Resolved`/`Closed` tickets.
-- Receive in-app notifications when a ticket is assigned, changes status, is closed, or is reopened.
+- Register, sign in, update personal profile details, change password (`/Account/Password?mode=change`), or reset a forgotten password (`/Account/Password`).
+- Submit new maintenance/service tickets using an active-category dropdown (with dynamic description hint), priority level, location, description, and optional photo attachment.
+- Track personal submissions from the **My Requests** dashboard with status, priority, category dropdown, and date filters.
+- View ticket details (including location), preview/download attached photos, follow status history, confirm resolution (`Resolved` → `Closed`), or reopen `Resolved`/`Closed` tickets.
+- Receive in-app notifications when a ticket is assigned (`In Progress`), changes status, is resolved (awaiting confirmation), closed, or reopened.
 
 ### Support Agents
 - Access a dedicated **Assigned Tickets** queue with live client-side search, status, and priority filtering.
 - Review ticket details, locations, and attached photos.
-- Update ticket statuses, enter required resolution summaries when marking tickets `Resolved` or `Closed`, and add staff-only internal notes via the **Update Ticket** page.
+- Update ticket statuses, enter required resolution summaries when marking tickets `Resolved` or `Closed` (which adds a confirmation timeline step while keeping status `Resolved` for the requester), and add staff-only internal notes via the **Update Ticket** page.
 
 ### Administrators
-- Monitor all tickets across the platform from the **Admin Tickets** dashboard.
-- Assign or reassign incoming tickets to active support agents (from `/Admin/Assign` or inline on `/Tickets/Details`).
+- Monitor all tickets across the platform from the **Admin Tickets** dashboard (visiting `/Agent/AssignedTickets` as an Admin automatically redirects here).
+- Assign or reassign incoming tickets to active support agents (automatically moving status to `In Progress`, from `/Admin/Assign` or inline on `/Tickets/Details`).
 - Create, edit, and activate/deactivate ticket categories (categories are soft-toggled to preserve ticket history).
-- Manage user accounts, roles, and active status with immediate sign-out on deactivation/role change and self-lockout protection.
+- Manage user accounts, roles, active status, and **Locked Out** status (with expiry timestamp and one-click **Unlock**) with immediate sign-out on deactivation/role change and self-lockout protection.
 - Review operational KPIs and a ticket status breakdown chart via the **Reports** page.
 - Receive in-app notifications whenever a new ticket is submitted.
 
@@ -67,7 +67,7 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 
 ## Database Schema & Entities
 
-A visual entity-relationship diagram is included in the repository root: [`ER Diagram.pdf`](./ER%20Diagram.pdf). A full A–Z technical handbook is also available in [`Project Documentation.pdf`](./Project%20Documentation.pdf).
+A visual entity-relationship diagram is included in the repository root: [`ER Diagram.pdf`](./ER%20Diagram.pdf). Additional guides: [`Project Documentation.pdf`](./Project%20Documentation.pdf) (full A–Z handbook) and [`Bonus Features Report.pdf`](./Bonus%20Features%20Report.pdf) (enhancements vs. specification).
 
 ### Core Models
 
@@ -96,6 +96,7 @@ A visual entity-relationship diagram is included in the repository root: [`ER Di
 
 ```text
 Service-Request-and-Maintenance-Ticketing-System/
+├── Bonus Features Report.pdf
 ├── ER Diagram.pdf
 ├── Project Documentation.pdf
 ├── Bonus Features Report.pdf
@@ -118,7 +119,7 @@ Service-Request-and-Maintenance-Ticketing-System/
     │   ├── TicketComment.cs
     │   └── TicketStatusHistory.cs
     ├── Pages/
-    │   ├── Account/          # Login, Logout, Register, Profile, AccessDenied
+    │   ├── Account/          # Login, Logout, Register, Profile, Password, AccessDenied
     │   ├── Admin/            # Tickets, Assign, Users, Reports, Categories (CRUD)
     │   ├── Agent/            # AssignedTickets, UpdateTicket
     │   ├── Notifications/    # Index
@@ -144,7 +145,7 @@ Service-Request-and-Maintenance-Ticketing-System/
 
 | Module | Pages |
 | :--- | :--- |
-| **Account** | `Login`, `Register`, `Logout`, `Profile`, `AccessDenied` |
+| **Account** | `Login`, `Register`, `Logout`, `Profile`, `Password` (Change / Forgot / Reset), `AccessDenied` |
 | **Tickets (Requester)** | `MyRequests`, `Create`, `Details` |
 | **Agent** | `AssignedTickets`, `UpdateTicket` |
 | **Admin** | `Tickets`, `Assign`, `Users`, `Reports`, `Categories/Index`, `Categories/Create`, `Categories/Edit` |
