@@ -8,6 +8,7 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 
 - [Key Features](#key-features)
 - [User Roles & Workflows](#user-roles--workflows)
+- [UI/UX Design System](#uiux-design-system)
 - [Tech Stack](#tech-stack)
 - [Database Schema & Entities](#database-schema--entities)
 - [Project Structure](#project-structure)
@@ -26,6 +27,8 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 - **In-App Notification System:** Powered by `NotificationService`, a navbar **Notification Bell** (`NotificationBellViewComponent`), and a dedicated **Notifications** page — notifying admins on new tickets, agents and requesters on assignment/reassignment, requesters on status changes, and both sides on closure or reopening.
 - **Role-Based Access Control & Security:** Built on **ASP.NET Core Identity** (`ApplicationUser`) with a unified `/Account/Password` page (Change, Forgot, and Reset password), immediate session revocation (`SecurityStampValidatorOptions`), account lockout, deactivated-account enumeration defense, security response headers (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`), and custom `AccessDenied` / `Error` pages.
 - **Admin Oversight & Reporting:** Centralized ticket queue, agent assignment workflow (via `TicketAssignmentService`), category management, user administration with self-lockout protection, and a Chart.js operational reports dashboard.
+- **Unified Modern Dark-Navy UI:** Cohesive `.modern-*` design system across all 23 Razor Pages featuring layered gradient cards, semantic status/priority pills, KPI stat cards, segmented priority radio selectors, initials avatars, active-route sidebar highlighting, styled dark form controls/alerts, and natural-case readable tables.
+- **Repo & Privacy Hygiene:** `.gitignore` excludes `**/App_Data/TicketUploads/*`, `.DS_Store`, and `Thumbs.db` so uploaded attachments and OS metadata are never committed.
 
 ---
 
@@ -53,6 +56,21 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 
 ---
 
+## UI/UX Design System
+
+The entire portal shares a unified dark-navy & cyan design system defined in `wwwroot/css/site.css` (zero legacy mixed light/dark Bootstrap surfaces):
+
+| Token / Component | Details |
+| :--- | :--- |
+| **Color Palette** | Deep Navy (`#012A4A`), Card Navy (`#013A63`), Accent Dark (`#0077b6`), Accent Cyan (`#00b4d8`), Highlight (`#90e0ef`), Muted (`#b0bec5`) |
+| **Surface & Layout** | Subtle radial backdrop, sticky navbar & collapsible mobile sidebar with active-route highlighting, footer links, and layered `.modern-card` surfaces |
+| **Forms & Controls** | `.modern-form` dark inputs/selects with custom light chevrons, dashed readonly inputs, styled file upload button, accessible `.priority-selector` segmented pills, light `[data-password-toggle]` eye icons, and dark switch toggles |
+| **Tables & Indicators** | `.modern-table` with natural-case wrapping cells, `.ticket-number-chip` monospace IDs, `.modern-pill` status/priority/role/lockout badges, `.modern-stat-card` KPI cards, initials `.modern-avatar` chips, and dark-tinted alerts |
+| **Auth & Utility Pages** | `.modern-auth-card` with cyan top accent bar and icon badges across `Login`, `Register`, `Password`, `AccessDenied`, and `Error` |
+| **Public Showcase Pages** | Hero panel & 3-step feature cards (`Index`), role/capability overview with tech stack pills (`About`), and color-accented track cards with roster table (`Contributors`) |
+
+---
+
 ## Tech Stack
 
 | Layer | Technologies |
@@ -61,7 +79,7 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 | **Language** | C# (`.NET 9.0`, Nullable Reference Types enabled) |
 | **Database & ORM** | SQL Server / LocalDB, Entity Framework Core `9.0.22` (Code-First Migrations + `DbInitializer`) |
 | **Authentication** | ASP.NET Core Identity `9.0.22` (`ApplicationUser`, Roles, Security Stamp Validation) |
-| **Frontend** | Bootstrap 5, Bootstrap Icons, Chart.js (`Admin/Reports`), jQuery, Unobtrusive Validation, Custom CSS/JS |
+| **Frontend** | Bootstrap 5, Bootstrap Icons, Chart.js (`Admin/Reports`), jQuery, Unobtrusive Validation, Unified `.modern-*` CSS/JS Design System |
 
 ---
 
