@@ -1,0 +1,31 @@
+name: .NET 9 Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Restore & Build (Release)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore "Service Request and Maintenance Ticketing System.sln"
+
+      - name: Build solution
+        run: dotnet build "Service Request and Maintenance Ticketing System.sln" -c Release --no-restore
