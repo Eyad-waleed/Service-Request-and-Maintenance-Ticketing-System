@@ -99,7 +99,6 @@ Service-Request-and-Maintenance-Ticketing-System/
 ├── Bonus Features Report.pdf
 ├── ER Diagram.pdf
 ├── Project Documentation.pdf
-├── Bonus Features Report.pdf
 ├── Service Request and Maintenance Ticketing System.sln
 └── Service Request and Maintenance Ticketing System/
     ├── App_Data/
@@ -229,6 +228,6 @@ In `Development`, `DbInitializer.cs` automatically seeds roles, starter categori
 | 1 | **Eyad Waleed Ali Hassan** | `20251701506` | Master, Backend, Database, Frontend |
 | 2 | **Aley Mohamed Sherif Bassel** | `20251701525` | Backend, Database |
 | 3 | **Mostafa Ahmed Mostafa Rabie** | `20251701536` | Backend |
-| 4 | **Mahmoud Walid Mohamed Elgohary** | `20251701533` | Backend |
+| 4 | **Mahmoud Walid Elsayed Elgohary** | `20251701533` | Backend |
 | 5 | **Ahmed Ayman Fikry Abdelkhalek** | `20251701500` | Frontend |
 | 6 | **Seif Refat Hassan Al-Dewany** | `20251701519` | Frontend |

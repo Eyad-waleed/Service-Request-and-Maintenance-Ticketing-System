@@ -5,24 +5,30 @@
     ViewData["Title"] = "Tickets Management";
 }
 
-<div class="admin-tickets-page container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h1 class="mb-0">Tickets Management</h1>
-        <span class="badge bg-info text-dark fs-6">
-            Total: @(Model.Tickets?.Count ?? 0)
+<div class="admin-tickets-page modern-page container-xl py-4">
+    <div class="modern-page-header">
+        <div>
+            <span class="modern-eyebrow"><i class="bi bi-kanban"></i> Administration</span>
+            <h1 class="mb-0">Tickets Management</h1>
+            <p class="modern-page-subtitle">Monitor, filter, and assign incoming service and maintenance tickets.</p>
+        </div>
+        <span class="modern-count-pill">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+            Total: <strong>@(Model.Tickets?.Count ?? 0)</strong>
         </span>
     </div>
 
     @if (TempData["StatusMessage"] is string statusMessage)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @statusMessage
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>@statusMessage</span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
     <!-- Filter Bar -->
-    <div class="admin-filter-card p-3 mb-4">
+    <div class="modern-filter-card mb-4">
         <form method="get" class="row g-3 align-items-end">
             <div class="col-md-5">
                 <label asp-for="Search" class="form-label">Search</label>
@@ -43,63 +49,66 @@
             </div>
 
             <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-info fw-semibold flex-grow-1">Apply Filter</button>
-                <a asp-page="./Tickets" class="btn btn-outline-light">Reset</a>
+                <button type="submit" class="btn btn-accent flex-grow-1">
+                    <i class="bi bi-funnel me-1" aria-hidden="true"></i>Apply Filter
+                </button>
+                <a asp-page="./Tickets" class="btn btn-ghost">Reset</a>
             </div>
         </form>
     </div>
 
     <!-- Tickets Table -->
-    <div class="admin-table-card p-3">
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Ticket #</th>
-                        <th>Subject</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Requester</th>
-                        <th>Assigned To</th>
-                        <th>Created</th>
-                        <th class="text-end">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.Tickets != null && Model.Tickets.Any())
-                    {
-                        foreach (var item in Model.Tickets)
+    <div class="admin-table-card overflow-hidden">
+        @if (Model.Tickets != null && Model.Tickets.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle modern-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Requester</th>
+                            <th>Assigned To</th>
+                            <th>Created</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Tickets)
                         {
                             var normalizedStatus = (item.Status ?? "Open").ToLowerInvariant().Replace(" ", "");
                             var statusClass = normalizedStatus switch
                             {
-                                "open" => "status-open",
-                                "inprogress" => "status-inprogress",
-                                "resolved" => "status-resolved",
-                                "closed" => "status-closed",
-                                _ => "status-open"
+                                "open" => "pill-open",
+                                "inprogress" => "pill-inprogress",
+                                "waitingforrequester" => "pill-waitingforrequester",
+                                "resolved" => "pill-resolved",
+                                "closed" => "pill-closed",
+                                _ => "pill-open"
                             };
 
                             <tr>
-                                <td class="fw-semibold">
-                                    @(string.IsNullOrWhiteSpace(item.TicketNumber) ? $"#{item.Id}" : item.TicketNumber)
-                                </td>
-                                <td>@item.Subject</td>
-                                <td>@(item.Category?.Name ?? "General")</td>
                                 <td>
-                                    <span class="status-badge @statusClass">@item.Status</span>
+                                    <span class="ticket-number-chip">@(string.IsNullOrWhiteSpace(item.TicketNumber) ? $"#{item.Id}" : item.TicketNumber)</span>
+                                </td>
+                                <td class="fw-semibold">@item.Subject</td>
+                                <td class="text-muted">@(item.Category?.Name ?? "General")</td>
+                                <td>
+                                    <span class="modern-pill @statusClass">@item.Status</span>
                                 </td>
                                 <td>@(item.Requester?.FullName ?? item.Requester?.UserName ?? item.Requester?.Email ?? "-")</td>
-                                <td>@(item.AssignedAgent?.FullName ?? item.AssignedAgent?.UserName ?? item.AssignedAgent?.Email ?? "Unassigned")</td>
-                                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
-                                <td class="text-end">
+                                <td class="text-muted">@(item.AssignedAgent?.FullName ?? item.AssignedAgent?.UserName ?? item.AssignedAgent?.Email ?? "Unassigned")</td>
+                                <td class="text-muted text-nowrap">@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td class="text-end text-nowrap">
                                     <div class="d-inline-flex gap-2">
-                                        <a asp-page="/Tickets/Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                        <a asp-page="/Tickets/Details" asp-route-id="@item.Id" class="btn btn-sm btn-accent-outline">
                                             View
                                         </a>
                                         @if (item.Status != "Closed")
                                         {
-                                            <a asp-page="/Admin/Assign" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">
+                                            <a asp-page="/Admin/Assign" asp-route-id="@item.Id" class="btn btn-sm btn-success-outline">
                                                 @(item.AssignedAgentId is null ? "Assign" : "Reassign")
                                             </a>
                                         }
@@ -107,17 +116,17 @@
                                 </td>
                             </tr>
                         }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="8" class="text-center py-4 text-muted">
-                                No tickets match the current filter.
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="modern-empty-state">
+                <div class="empty-icon" aria-hidden="true"><i class="bi bi-search"></i></div>
+                <h3>No tickets found</h3>
+                <p class="mb-0">No tickets match the current filter.</p>
+            </div>
+        }
     </div>
 </div>

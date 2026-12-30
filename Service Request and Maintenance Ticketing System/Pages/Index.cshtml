@@ -1,55 +1,92 @@
 @page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-
-    <div class="container py-5">
-
-        <div class="row justify-content-center text-center mb-5">
+<div class="modern-page container-xl py-4 py-md-5">
+    <section class="hero-panel mb-5">
+        <div class="row justify-content-center text-center">
             <div class="col-lg-8">
-                <h1 class="display-5 fw-bold text-white mb-3">Service Request &amp; Maintenance Portal</h1>
-                <p class="lead text-white-50 mb-4">
-                    Report facility issues, request technical support, and track your maintenance tickets in one place.
+                <span class="modern-eyebrow justify-content-center mb-3">
+                    <i class="bi bi-wrench-adjustable-circle"></i>
+                    Facility &amp; IT Maintenance Platform
+                </span>
+                <h1 class="display-5 fw-bold text-white mb-3 hero-title">
+                    Service Request &amp; <span class="hero-highlight">Maintenance Portal</span>
+                </h1>
+                <p class="lead text-muted mb-4 mx-auto" style="max-width: 620px;">
+                    Report facility issues, request technical support, and track your maintenance tickets from submission to resolution in one place.
                 </p>
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
-                    <a asp-page="/Tickets/Create" class="btn btn-primary btn-lg">Submit a Request</a>
-                    <a asp-page="/Tickets/MyRequests" class="btn btn-outline-light btn-lg">View My Requests</a>
+                    <a asp-page="/Tickets/Create" class="btn btn-accent btn-lg px-4 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                        <span>Submit a Request</span>
+                    </a>
+                    <a asp-page="/Tickets/MyRequests" class="btn btn-ghost btn-lg px-4 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-list-check" aria-hidden="true"></i>
+                        <span>View My Requests</span>
+                    </a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="jumbotron bg-dark text-white border border-light rounded p-4 h-100">
-                    <h5 class="fw-bold">1. Report an Issue</h5>
-                    <p class="text-white-50">
-                        Describe the problem, choose a category, and attach a photo so the maintenance team knows exactly what to fix.
-                    </p>
+    <section class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="modern-card feature-card p-4 h-100">
+                <div class="feature-card-top mb-3">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-clipboard2-plus"></i></span>
+                    <span class="feature-step">01</span>
                 </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="jumbotron bg-dark text-white border border-light rounded p-4 h-100">
-                    <h5 class="fw-bold">2. Track Progress</h5>
-                    <p class="text-white-50">
-                        Check the status of all your open and completed requests anytime from your personal requests dashboard.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="jumbotron bg-dark text-white border border-light rounded p-4 h-100">
-                    <h5 class="fw-bold">3. Stay Updated</h5>
-                    <p class="text-white-50">
-                        Receive real-time notifications in the navigation bar whenever a technician updates or resolves your ticket.
-                    </p>
-                </div>
+                <h2 class="h5 fw-bold mb-2">Report an Issue</h2>
+                <p class="text-muted mb-0">
+                    Describe the problem, pick a category and location, set priority, and attach a photo so technicians know exactly what to fix.
+                </p>
             </div>
         </div>
 
+        <div class="col-md-4">
+            <div class="modern-card feature-card p-4 h-100">
+                <div class="feature-card-top mb-3">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+                    <span class="feature-step">02</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Track Progress</h2>
+                <p class="text-muted mb-0">
+                    Monitor the status, assignee, and full audit timeline of all your open and completed requests from your personal dashboard.
+                </p>
+            </div>
+        </div>
 
-    </div>
+        <div class="col-md-4">
+            <div class="modern-card feature-card p-4 h-100">
+                <div class="feature-card-top mb-3">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-bell"></i></span>
+                    <span class="feature-step">03</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Stay Updated</h2>
+                <p class="text-muted mb-0">
+                    Receive real-time in-app notifications in the navigation bar whenever a technician updates, comments on, or resolves your ticket.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="modern-card p-4">
+        <div class="row g-3 text-center text-md-start align-items-center">
+            <div class="col-md-8">
+                <h2 class="h5 fw-bold mb-1">Built for Requesters, Support Agents &amp; Administrators</h2>
+                <p class="text-muted small mb-0">
+                    Role-based workflows, secure photo uploads, internal staff notes, and Chart.js operational reporting powered by ASP.NET Core 9.0.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a asp-page="/About" class="btn btn-accent-outline px-4 d-inline-flex align-items-center gap-2">
+                    <span>Learn More</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
 </div>

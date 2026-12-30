@@ -2,64 +2,102 @@
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Admin.Categories.IndexModel
 
 @{
-ViewData["Title"] = "Categories";
+    ViewData["Title"] = "Categories";
 }
 
-<div class="admin-categories-page container py-4">
-<div class="d-flex justify-content-between align-items-center mb-3">
-<h1>Categories</h1>
-<a asp-page="Create" class="btn btn-primary">
-New Category
-</a>
-</div>
+<div class="admin-categories-page modern-page container-xl py-4">
+    <div class="modern-page-header">
+        <div>
+            <span class="modern-eyebrow"><i class="bi bi-tags"></i> Administration</span>
+            <h1 class="mb-0">Categories</h1>
+            <p class="modern-page-subtitle">Organize service request types and control which categories are available to requesters.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="modern-count-pill">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                Total: <strong>@Model.Categories.Count</strong>
+            </span>
+            <a asp-page="Create" class="btn btn-accent px-3 py-2 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>New Category</span>
+            </a>
+        </div>
+    </div>
 
-@if (!string.IsNullOrEmpty(Model.StatusMessage))
-{
-<div class="alert alert-success">@Model.StatusMessage</div>
-}
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>@Model.StatusMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 
-<div class="admin-table-card p-3">
-<div class="table-responsive">
-<table class="table table-striped table-hover align-middle mb-0">
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-<th>Active</th>
-<th class="text-end">Action</th>
-</tr>
-</thead>
-<tbody>
-@foreach (var category in Model.Categories)
-{
-<tr>
-<td>@category.Name</td>
-<td>@category.Description</td>
-<td>
-@if (category.IsActive)
-{
-<span class="badge bg-success">Active</span>
-}
-else
-{
-<span class="badge bg-secondary">Inactive</span>
-}
-</td>
-<td class="text-end">
-<div class="d-inline-flex gap-2">
-<a asp-page="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-<form method="post" asp-page-handler="ToggleActive">
-<input type="hidden" name="id" value="@category.Id" />
-<button type="submit" class="btn btn-sm @(category.IsActive ? "btn-outline-danger" : "btn-outline-success")">
-@(category.IsActive ? "Deactivate" : "Activate")
-</button>
-</form>
-</div>
-</td>
-</tr>
-}
-</tbody>
-</table>
-</div>
-</div>
+    <div class="admin-table-card overflow-hidden">
+        @if (!Model.Categories.Any())
+        {
+            <div class="modern-empty-state">
+                <div class="empty-icon" aria-hidden="true"><i class="bi bi-tags"></i></div>
+                <h3>No categories yet</h3>
+                <p class="mb-3">Create your first category so requesters can classify their tickets.</p>
+                <a asp-page="Create" class="btn btn-accent d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    <span>New Category</span>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle modern-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <tr>
+                                <td class="text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-2">
+                                        <span class="category-icon-chip" aria-hidden="true"><i class="bi bi-tag"></i></span>
+                                        <span class="fw-semibold">@category.Name</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">@(string.IsNullOrWhiteSpace(category.Description) ? "-" : category.Description)</td>
+                                <td class="text-nowrap">
+                                    @if (category.IsActive)
+                                    {
+                                        <span class="modern-pill pill-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="modern-pill pill-inactive">Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex gap-2">
+                                        <a asp-page="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-accent-outline d-inline-flex align-items-center gap-1">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                                            <span>Edit</span>
+                                        </a>
+                                        <form method="post" asp-page-handler="ToggleActive">
+                                            <input type="hidden" name="id" value="@category.Id" />
+                                            <button type="submit" class="btn btn-sm @(category.IsActive ? "btn-danger-outline" : "btn-success-outline")">
+                                                @(category.IsActive ? "Deactivate" : "Activate")
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
 </div>

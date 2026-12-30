@@ -3,110 +3,187 @@
 
 @{
     ViewData["Title"] = "Users";
+    var totalUsers = Model.Rows.Count;
+    var activeUsers = Model.Rows.Count(r => r.User.IsActive);
+    var lockedUsers = Model.Rows.Count(r => r.IsLockedOut);
 }
 
-<div class="admin-users-page container py-4">
-    <h1>Users</h1>
+<div class="admin-users-page modern-page container-xl py-4">
+    <div class="modern-page-header">
+        <div>
+            <span class="modern-eyebrow"><i class="bi bi-people"></i> Administration</span>
+            <h1 class="mb-0">Users</h1>
+            <p class="modern-page-subtitle">Manage user accounts, role assignments, and access status.</p>
+        </div>
+        <span class="modern-count-pill">
+            <i class="bi bi-person-badge" aria-hidden="true"></i>
+            Total: <strong>@totalUsers</strong>
+        </span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-total">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Total Users</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                </div>
+                <div class="modern-stat-value">@totalUsers</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-resolved">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Active</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-person-check"></i></span>
+                </div>
+                <div class="modern-stat-value">@activeUsers</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="modern-stat-card stat-danger">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Locked Out</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-lock"></i></span>
+                </div>
+                <div class="modern-stat-value">@lockedUsers</div>
+            </div>
+        </div>
+    </div>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
-        <div class="alert alert-success">@Model.StatusMessage</div>
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>@Model.StatusMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     }
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
-        <div class="alert alert-danger">@Model.ErrorMessage</div>
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span>@Model.ErrorMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     }
 
-    <div class="admin-table-card p-3 p-md-4">
-        <div class="table-responsive">
-            <table class="table table-striped align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Full Name</th>
-                        <th>Email</th>
-                        <th>Department</th>
-                        <th>Role</th>
-                        <th>Active</th>
-                        <th>Locked Out</th>
-                        <th>Created</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var row in Model.Rows)
-                    {
+    <div class="admin-table-card overflow-hidden">
+        @if (!Model.Rows.Any())
+        {
+            <div class="modern-empty-state">
+                <div class="empty-icon" aria-hidden="true"><i class="bi bi-people"></i></div>
+                <h3>No users found</h3>
+                <p class="mb-0">Registered user accounts will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle modern-table">
+                    <thead>
                         <tr>
-                            <td>@row.User.FullName</td>
-                            <td>@row.User.Email</td>
-                            <td>@row.User.Department</td>
-                            <td>
-                                @if (row.User.Id == Model.CurrentUserId)
-                                {
-                                    <span>@row.Role <span class="text-muted">(you)</span></span>
-                                }
-                                else
-                                {
-                                    <form method="post" asp-page-handler="ChangeRole" class="d-flex gap-2">
-                                        <input type="hidden" name="id" value="@row.User.Id" />
-                                        <select name="role" class="form-select form-select-sm">
-                                            @foreach (var role in Model.AllRoles)
-                                            {
-                                                <option value="@role" selected="@(role == row.Role)">@role</option>
-                                            }
-                                        </select>
-                                        <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
-                                    </form>
-                                }
-                            </td>
-                            <td>
-                                @if (row.User.IsActive)
-                                {
-                                    <span class="badge bg-success">Active</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-secondary">Inactive</span>
-                                }
-                            </td>
-                            <td>
-                                @if (row.IsLockedOut)
-                                {
-                                    <span class="badge bg-danger">Locked Out</span>
-                                    if (row.LockoutEnd.HasValue)
+                            <th>User</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Lockout</th>
+                            <th>Created</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Rows)
+                        {
+                            var name = !string.IsNullOrWhiteSpace(row.User.FullName)
+                                ? row.User.FullName
+                                : (row.User.Email ?? "U");
+                            var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                            var initials = parts.Length >= 2
+                                ? $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[^1][0])}"
+                                : name.Substring(0, Math.Min(2, name.Length)).ToUpperInvariant();
+
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="modern-avatar modern-avatar--sm" aria-hidden="true">@initials</span>
+                                        <div class="min-w-0">
+                                            <div class="fw-semibold text-nowrap">@row.User.FullName</div>
+                                            <div class="small text-muted text-nowrap">@row.User.Email</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted">@(string.IsNullOrWhiteSpace(row.User.Department) ? "-" : row.User.Department)</td>
+                                <td>
+                                    @if (row.User.Id == Model.CurrentUserId)
                                     {
-                                        <div class="small text-muted">Until @row.LockoutEnd.Value.ToLocalTime().ToString("g")</div>
+                                        <span class="modern-pill pill-role no-dot">@row.Role</span>
+                                        <span class="small text-muted ms-1">(you)</span>
                                     }
-                                }
-                                else
-                                {
-                                    <span class="badge bg-secondary">No</span>
-                                }
-                            </td>
-                            <td>@row.User.CreatedAt.ToLocalTime().ToString("g")</td>
-                            <td>
-                                <div class="d-flex gap-2">
+                                    else
+                                    {
+                                        <form method="post" asp-page-handler="ChangeRole" class="role-inline-form">
+                                            <input type="hidden" name="id" value="@row.User.Id" />
+                                            <select name="role" class="form-select form-select-sm" aria-label="Role for @row.User.FullName">
+                                                @foreach (var role in Model.AllRoles)
+                                                {
+                                                    <option value="@role" selected="@(role == row.Role)">@role</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-accent-outline">Save</button>
+                                        </form>
+                                    }
+                                </td>
+                                <td>
+                                    @if (row.User.IsActive)
+                                    {
+                                        <span class="modern-pill pill-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="modern-pill pill-inactive">Inactive</span>
+                                    }
+                                </td>
+                                <td>
                                     @if (row.IsLockedOut)
                                     {
-                                        <form method="post" asp-page-handler="Unlock">
-                                            <input type="hidden" name="id" value="@row.User.Id" />
-                                            <button type="submit" class="btn btn-sm btn-outline-warning">Unlock</button>
-                                        </form>
+                                        <span class="modern-pill pill-locked">Locked Out</span>
+                                        if (row.LockoutEnd.HasValue)
+                                        {
+                                            <div class="small text-muted mt-1 text-nowrap">Until @row.LockoutEnd.Value.ToLocalTime().ToString("g")</div>
+                                        }
                                     }
-                                    @if (row.User.Id != Model.CurrentUserId)
+                                    else
                                     {
-                                        <form method="post" asp-page-handler="ToggleActive">
-                                            <input type="hidden" name="id" value="@row.User.Id" />
-                                            <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
-                                                @(row.User.IsActive ? "Deactivate" : "Activate")
-                                            </button>
-                                        </form>
+                                        <span class="modern-pill pill-neutral no-dot">No</span>
                                     }
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                                </td>
+                                <td class="text-muted text-nowrap">@row.User.CreatedAt.ToLocalTime().ToString("g")</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-2">
+                                        @if (row.IsLockedOut)
+                                        {
+                                            <form method="post" asp-page-handler="Unlock">
+                                                <input type="hidden" name="id" value="@row.User.Id" />
+                                                <button type="submit" class="btn btn-sm btn-warning-outline">Unlock</button>
+                                            </form>
+                                        }
+                                        @if (row.User.Id != Model.CurrentUserId)
+                                        {
+                                            <form method="post" asp-page-handler="ToggleActive">
+                                                <input type="hidden" name="id" value="@row.User.Id" />
+                                                <button type="submit" class="btn btn-sm @(row.User.IsActive ? "btn-danger-outline" : "btn-success-outline")">
+                                                    @(row.User.IsActive ? "Deactivate" : "Activate")
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
     </div>
 </div>

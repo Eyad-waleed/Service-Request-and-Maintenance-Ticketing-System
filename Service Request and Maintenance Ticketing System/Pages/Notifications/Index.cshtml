@@ -3,43 +3,79 @@
 
 @{
     ViewData["Title"] = "Notifications";
+    var unreadCount = Model.Items.Count(item => !item.IsRead);
 }
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Notifications</h1>
+<div class="modern-page container py-4">
+    <div class="modern-form-wrap modern-form-wrap--wide">
+        <div class="modern-page-header">
+            <div>
+                <span class="modern-eyebrow"><i class="bi bi-bell"></i> Activity</span>
+                <h1 class="mb-0">Notifications</h1>
+                <p class="modern-page-subtitle">Stay on top of ticket assignments, updates, and status changes.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="modern-count-pill">
+                    Unread: <strong>@unreadCount</strong>
+                </span>
+                @if (unreadCount > 0)
+                {
+                    <form method="post" asp-page-handler="MarkAllRead">
+                        <button type="submit" class="btn btn-ghost btn-sm px-3 py-2 d-inline-flex align-items-center gap-1">
+                            <i class="bi bi-check2-all" aria-hidden="true"></i>
+                            <span>Mark all as read</span>
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
 
-        @if (Model.Items.Any(item => !item.IsRead))
+        @if (!Model.Items.Any())
         {
-            <form method="post" asp-page-handler="MarkAllRead">
-                <button type="submit" class="btn btn-outline-light btn-sm">Mark all as read</button>
-            </form>
+            <div class="modern-card">
+                <div class="modern-empty-state">
+                    <div class="empty-icon" aria-hidden="true"><i class="bi bi-bell-slash"></i></div>
+                    <h3>You're all caught up</h3>
+                    <p class="mb-0">You have no notifications yet. Updates on your tickets will appear here.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="d-grid gap-3">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="modern-card notification-card p-3 p-md-4 @(item.IsRead ? "is-read" : "is-unread")">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="notification-icon" aria-hidden="true">
+                                <i class="bi @(item.IsRead ? "bi-bell" : "bi-bell-fill")"></i>
+                            </span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="@(item.IsRead ? "text-muted" : "fw-semibold text-white")">@item.Message</span>
+                                        @if (!item.IsRead)
+                                        {
+                                            <span class="modern-pill pill-urgent no-dot">New</span>
+                                        }
+                                    </div>
+                                    <small class="text-muted text-nowrap">
+                                        <i class="bi bi-clock me-1" aria-hidden="true"></i>@item.CreatedAt.ToLocalTime().ToString("g")
+                                    </small>
+                                </div>
+
+                                @if (item.TicketId.HasValue)
+                                {
+                                    <a asp-page-handler="Open" asp-route-id="@item.Id" class="btn btn-sm btn-accent-outline d-inline-flex align-items-center gap-1">
+                                        <span>Open ticket</span>
+                                        <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
         }
     </div>
-
-    @if (!Model.Items.Any())
-    {
-        <p>You have no notifications yet.</p>
-    }
-
-    @foreach (var item in Model.Items)
-    {
-        <div class="border rounded p-3 mb-2">
-            <div class="d-flex justify-content-between">
-                <span>
-                    @item.Message
-                    @if (!item.IsRead)
-                    {
-                        <span class="badge bg-danger ms-2">New</span>
-                    }
-                </span>
-                <small class="text-white-50">@item.CreatedAt.ToLocalTime().ToString("g")</small>
-            </div>
-
-            @if (item.TicketId.HasValue)
-            {
-                <a asp-page-handler="Open" asp-route-id="@item.Id" class="btn btn-sm btn-primary mt-2">Open ticket</a>
-            }
-        </div>
-    }
 </div>

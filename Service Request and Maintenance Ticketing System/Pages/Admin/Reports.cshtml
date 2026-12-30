@@ -5,59 +5,81 @@
     ViewData["Title"] = "Reports";
 }
 
-<div class="admin-reports-page container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0">Operational Reports</h1>
+<div class="admin-reports-page modern-page container-xl py-4">
+    <div class="modern-page-header">
+        <div>
+            <span class="modern-eyebrow"><i class="bi bi-bar-chart"></i> Analytics</span>
+            <h1 class="mb-0">Operational Reports</h1>
+            <p class="modern-page-subtitle">Real-time overview of ticket workload, resolution progress, and user activity.</p>
+        </div>
     </div>
 
     <div class="row g-3">
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Total Tickets</h6>
-                <p class="display-6 fw-bold mb-0">@Model.TotalTickets</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-total">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Total Tickets</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-collection"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.TotalTickets</div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Open or In Progress</h6>
-                <p class="display-6 fw-bold mb-0">@Model.OpenTickets</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-open">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Open or In Progress</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-hourglass-split"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.OpenTickets</div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Unassigned</h6>
-                <p class="display-6 fw-bold mb-0">@Model.UnassignedTickets</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-progress">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Unassigned</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-person-exclamation"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.UnassignedTickets</div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Resolved</h6>
-                <p class="display-6 fw-bold mb-0">@Model.ResolvedTickets</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-resolved">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Resolved</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.ResolvedTickets</div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Closed</h6>
-                <p class="display-6 fw-bold mb-0">@Model.ClosedTickets</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Closed</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-archive"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.ClosedTickets</div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-report-card p-4 h-100">
-                <h6 class="text-uppercase mb-2">Total Users</h6>
-                <p class="display-6 fw-bold mb-0">@Model.TotalUsers</p>
+        <div class="col-6 col-md-4">
+            <div class="modern-stat-card stat-total">
+                <div class="modern-stat-top">
+                    <span class="modern-stat-label">Total Users</span>
+                    <span class="modern-stat-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                </div>
+                <div class="modern-stat-value">@Model.TotalUsers</div>
             </div>
         </div>
     </div>
 
-    <div class="row g-3 mt-3">
+    <div class="row g-3 mt-1">
         <div class="col-12">
-            <div class="admin-report-card p-4">
-                <h6 class="text-uppercase mb-3">Tickets Breakdown</h6>
+            <div class="modern-card p-4">
+                <h2 class="modern-card-title mb-3"><i class="bi bi-graph-up"></i> Tickets Breakdown</h2>
                 <div class="admin-chart-wrapper">
                     <canvas id="ticketsStatusChart"></canvas>
                 </div>

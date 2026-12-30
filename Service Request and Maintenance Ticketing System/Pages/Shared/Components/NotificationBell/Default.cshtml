@@ -1,25 +1,25 @@
 @model Service_Request_and_Maintenance_Ticketing_System.ViewComponents.NotificationBellModel
 
 <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <a class="nav-link dropdown-toggle position-relative d-inline-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
         <i class="bi bi-bell"></i>
         @if (Model.UnreadCount > 0)
         {
             <span class="badge rounded-pill bg-danger">@Model.UnreadCount</span>
         }
     </a>
-    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border border-light" style="min-width: min(320px, calc(100vw - 2rem)); max-width: calc(100vw - 1.5rem);">
+    <ul class="dropdown-menu dropdown-menu-end app-notification-dropdown shadow-lg">
         <li><h6 class="dropdown-header">Notifications</h6></li>
 
         @if (!Model.Latest.Any())
         {
-            <li><span class="dropdown-item-text text-white-50">No notifications yet.</span></li>
+            <li><span class="dropdown-item-text text-white small">No notifications yet.</span></li>
         }
 
         @foreach (var item in Model.Latest)
         {
             <li>
-                <a class="dropdown-item text-wrap @(item.IsRead ? "text-white-50" : "fw-bold")"
+                <a class="dropdown-item text-wrap small @(item.IsRead ? "text-white" : "fw-semibold text-white")"
                    asp-page="/Notifications/Index"
                    asp-page-handler="Open"
                    asp-route-id="@item.Id">
@@ -30,7 +30,7 @@
 
         <li><hr class="dropdown-divider"></li>
         <li>
-            <a class="dropdown-item text-center text-info" asp-page="/Notifications/Index">View all notifications</a>
+            <a class="dropdown-item text-center auth-link small py-2" asp-page="/Notifications/Index">View all notifications</a>
         </li>
     </ul>
 </li>

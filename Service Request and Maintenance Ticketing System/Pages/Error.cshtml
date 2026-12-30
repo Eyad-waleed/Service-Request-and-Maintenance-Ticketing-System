@@ -4,49 +4,42 @@
     ViewData["Title"] = Model.Heading;
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="ticket-card text-center p-4 p-md-5">
-                <div class="mb-3">
-                    <i class="bi bi-exclamation-triangle-fill text-warning fs-1" aria-hidden="true"></i>
-                </div>
+<div class="modern-page modern-auth-page container py-4 py-md-5">
+    <div class="modern-auth-card modern-auth-card--wide text-center">
+        <div class="auth-icon-badge auth-icon-badge--warning" aria-hidden="true">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
 
-                <h1 class="fw-bold mb-2">@Model.Heading</h1>
+        <h1 class="h3 fw-bold mb-2">@Model.Heading</h1>
 
-                @if (Model.StatusCodeValue >= 400)
-                {
-                    <p class="ticket-muted small mb-3">Error @Model.StatusCodeValue</p>
-                }
+        @if (Model.StatusCodeValue >= 400)
+        {
+            <span class="modern-pill pill-high no-dot mb-3">Error @Model.StatusCodeValue</span>
+        }
 
-                <p class="mb-4">@Model.Message</p>
+        <p class="text-muted mb-4">@Model.Message</p>
 
-                @if (Model.ShowRequestId)
-                {
-                    <div class="p-3 mb-4 rounded border border-secondary bg-dark text-start">
-                        <span class="ticket-muted small d-block mb-1">Request ID</span>
-                        <code class="text-info user-select-all">@Model.RequestId</code>
-                    </div>
-                }
-
-                <div class="d-flex justify-content-center gap-2 flex-wrap">
-                    <a asp-page="/Index" class="btn btn-primary">
-                        <i class="bi bi-house-door me-1"></i> Back to Home
-                    </a>
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <a asp-page="/Tickets/MyRequests" class="btn btn-outline-light">
-                            My Requests
-                        </a>
-                    }
-                    else
-                    {
-                        <a asp-page="/Account/Login" class="btn btn-outline-light">
-                            Log in
-                        </a>
-                    }
-                </div>
+        @if (Model.ShowRequestId)
+        {
+            <div class="request-id-box mb-4 text-start">
+                <span class="text-muted small d-block mb-1">Request ID</span>
+                <code class="user-select-all">@Model.RequestId</code>
             </div>
+        }
+
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a asp-page="/Index" class="btn btn-accent px-4 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Back to Home</span>
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Tickets/MyRequests" class="btn btn-ghost px-4">My Requests</a>
+            }
+            else
+            {
+                <a asp-page="/Account/Login" class="btn btn-ghost px-4">Log in</a>
+            }
         </div>
     </div>
 </div>

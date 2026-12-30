@@ -2,71 +2,114 @@
 @model Service_Request_and_Maintenance_Ticketing_System.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Edit Profile";
+    var displayName = !string.IsNullOrWhiteSpace(Model.CurrentFullName) ? Model.CurrentFullName : (Model.Email ?? "User");
+    var nameParts = displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = nameParts.Length >= 2
+        ? $"{char.ToUpperInvariant(nameParts[0][0])}{char.ToUpperInvariant(nameParts[^1][0])}"
+        : displayName.Substring(0, Math.Min(2, displayName.Length)).ToUpperInvariant();
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="card bg-dark text-white border-secondary shadow-sm p-4">
+<div class="modern-page container py-4">
+    <div class="modern-form-wrap modern-form-wrap--wide">
+        <div class="modern-page-header">
+            <div>
+                <span class="modern-eyebrow"><i class="bi bi-person-circle"></i> Account Settings</span>
+                <h1 class="mb-0">My Profile</h1>
+                <p class="modern-page-subtitle">View your account overview and update your personal contact details.</p>
+            </div>
+            <a asp-page="/Account/Password" asp-route-mode="change" class="btn btn-warning-outline d-inline-flex align-items-center gap-2">
+                <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                <span>Change Password</span>
+            </a>
+        </div>
 
-                <div class="mb-4">
-                    <h2 class="fw-bold">My Profile</h2>
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <span>@Model.StatusMessage</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
 
-                    @if (!string.IsNullOrEmpty(Model.StatusMessage))
-                    {
-                        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                            @Model.StatusMessage
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    }
-
-                    <div class="card-body px-0">
-                        <h5 class="card-title mb-3">Current Information</h5>
-                        <p class="mb-2"><strong>Full Name:</strong> @Model.CurrentFullName</p>
-                        <p class="mb-2"><strong>Email:</strong> @Model.Email</p>
-                        <p class="mb-2"><strong>Role:</strong> @Model.RoleName</p>
-                        <p class="mb-2"><strong>Phone Number:</strong> @(Model.CurrentPhoneNumber ?? "Not set")</p>
-                        <p class="mb-0"><strong>Department / Building:</strong> @(Model.CurrentDepartment ?? "Not set")</p>
-                    </div>
-                    <hr />
+        <div class="modern-card p-4 mb-4">
+            <div class="profile-banner mb-4">
+                <div class="modern-avatar" aria-hidden="true">@initials</div>
+                <div class="flex-grow-1 min-w-0">
+                    <h2 class="h4 fw-bold mb-1">@displayName</h2>
+                    <div class="text-muted small mb-2 text-break">@Model.Email</div>
+                    <span class="modern-pill pill-role no-dot">
+                        <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                        @Model.RoleName
+                    </span>
                 </div>
+            </div>
 
-                <form method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                    <p class="text-white-50">Update your personal details and contact information</p>
+            <div class="profile-info-grid">
+                <div class="profile-info-item">
+                    <div class="profile-info-label"><i class="bi bi-person"></i> Full Name</div>
+                    <div class="profile-info-value">@(Model.CurrentFullName ?? "Not set")</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label"><i class="bi bi-envelope"></i> Email</div>
+                    <div class="profile-info-value">@Model.Email</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label"><i class="bi bi-telephone"></i> Phone Number</div>
+                    <div class="profile-info-value">@(string.IsNullOrWhiteSpace(Model.CurrentPhoneNumber) ? "Not set" : Model.CurrentPhoneNumber)</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label"><i class="bi bi-building"></i> Department / Building</div>
+                    <div class="profile-info-value">@(string.IsNullOrWhiteSpace(Model.CurrentDepartment) ? "Not set" : Model.CurrentDepartment)</div>
+                </div>
+            </div>
+        </div>
 
-                    <div class="mb-3">
+        <div class="modern-card p-4">
+            <div class="mb-3">
+                <h2 class="modern-card-title mb-1"><i class="bi bi-pencil-square"></i> Edit Details</h2>
+                <p class="text-muted small mb-0">Update your personal details and contact information.</p>
+            </div>
+
+            <form method="post" class="modern-form">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
                         <label asp-for="Input.FullName" class="form-label"></label>
                         <input asp-for="Input.FullName" class="form-control" placeholder="Enter your full name" />
                         <span asp-validation-for="Input.FullName" class="text-danger small"></span>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label class="form-label" for="email">Email Address</label>
                         <input type="email" class="form-control" id="email" value="@Model.Email" readonly />
-                        <div class="form-text text-white-50">Email addresses are managed by your account login.</div>
+                        <div class="form-text">Email addresses are managed by your account login.</div>
                     </div>
+                </div>
 
-                    <div class="mb-3">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
                         <label asp-for="Input.PhoneNumber" class="form-label"></label>
                         <input asp-for="Input.PhoneNumber" class="form-control" placeholder="e.g. 010-1234-5678" />
                         <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
                     </div>
 
-                    <div class="mb-4">
+                    <div class="col-md-6">
                         <label asp-for="Input.Department" class="form-label"></label>
                         <input asp-for="Input.Department" class="form-control" placeholder="e.g. Engineering Building, Floor 2" />
                         <span asp-validation-for="Input.Department" class="text-danger small"></span>
                     </div>
+                </div>
 
-                    <div class="d-flex gap-2 flex-wrap">
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
-                        <a asp-page="/Account/Password" asp-route-mode="change" class="btn btn-outline-warning">Change Password</a>
-                        <a asp-page="/Index" class="btn btn-outline-light">Cancel</a>
-                    </div>
-                </form>
-
-            </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button type="submit" class="btn btn-accent px-4 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                        <span>Save Changes</span>
+                    </button>
+                    <a asp-page="/Index" class="btn btn-ghost px-4 py-2">Cancel</a>
+                </div>
+            </form>
         </div>
     </div>
 </div>
