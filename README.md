@@ -1,11 +1,38 @@
 # Service Request and Maintenance Ticketing System
 
+[![.NET 9 Build](https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Eyad-waleed/Service-Request-and-Maintenance-Ticketing-System/actions/workflows/dotnet.yml)
+[![Live Demo](https://img.shields.io/badge/demo-live%20site-00b4d8?logo=rocket)](https://servicemanagementticketingsystem.runasp.net/)
+[![.NET 9.0](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/9.0)
+[![EF Core](https://img.shields.io/badge/EF%20Core-9.0.22-0078D4)](https://learn.microsoft.com/ef/core/)
+[![SQL Server](https://img.shields.io/badge/database-SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to streamline how maintenance issues and service requests are submitted, assigned, tracked, and resolved. The platform connects **Requesters**, **Support Agents**, and **Administrators** in a single workflow with category dropdowns and location tagging, validated photo attachments with inline previews, staff-only internal notes, full status audit trails, and in-app notifications.
+
+## Live Demo & Documentation
+
+| Resource | Link |
+| :--- | :--- |
+| **Live Demo** | [servicemanagementticketingsystem.runasp.net](https://servicemanagementticketingsystem.runasp.net/) |
+| **Project Handbook (A–Z)** | [`Project Documentation.pdf`](./Project%20Documentation.pdf) |
+| **Database Schema Diagram** | [`ER Diagram.pdf`](./ER%20Diagram.pdf) |
+| **Bonus Features Report** | [`Bonus Features Report.pdf`](./Bonus%20Features%20Report.pdf) |
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="./docs/screenshots/home-portal.jpg" alt="Service Request & Maintenance Portal home page" width="900" />
+</p>
+<p align="center"><em>Dark-navy & cyan landing portal introducing the 3-step ticketing workflow.</em></p>
 
 ---
 
 ## Table of Contents
 
+- [Live Demo & Documentation](#live-demo--documentation)
+- [Screenshots](#screenshots)
 - [Key Features](#key-features)
 - [User Roles & Workflows](#user-roles--workflows)
 - [UI/UX Design System](#uiux-design-system)
@@ -15,6 +42,7 @@ A role-based **ASP.NET Core 9.0 Razor Pages** web application designed to stream
 - [Application Pages](#application-pages)
 - [Getting Started](#getting-started)
 - [Contributors](#contributors)
+- [License](#license)
 
 ---
 
@@ -225,7 +253,7 @@ In `Development`, `DbInitializer.cs` automatically seeds roles, starter categori
 ### Team Tracks
 
 - **Master** — Architecture, repository management, integration, and project coordination
-  - Eyad Waleed Ali Hassan (`20251701506`) — `eyadwaleed14061977@gmail.com`
+  - Eyad Waleed Ali Hassan (`20251701506`) — [@Eyad-waleed](https://github.com/Eyad-waleed)
 - **Database** — ER diagram design, SQL Server schema, Entity Framework Core models, and migrations
   - Aley Mohamed Sherif Bassel (`20251701525`)
   - Eyad Waleed Ali Hassan (`20251701506`)
@@ -249,3 +277,9 @@ In `Development`, `DbInitializer.cs` automatically seeds roles, starter categori
 | 4 | **Mahmoud Walid Elsayed Elgohary** | `20251701533` | Backend |
 | 5 | **Ahmed Ayman Fikry Abdelkhalek** | `20251701500` | Frontend |
 | 6 | **Seif Refat Hassan Al-Dewany** | `20251701519` | Frontend |
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
